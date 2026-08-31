@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
-<title>หมู่บ้านหมาป่า - Werewolf Prototype</title>
+<title>หมู่บ้านหมาป่า - Werewolf Prototype V2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -25,6 +25,7 @@
     --blood:#e0524a;
     --blood-deep:#a5342c;
     --green:#4caf7d;
+    --amber:#e0a83c;
     --radius-lg:22px;
     --radius-md:16px;
     --radius-sm:10px;
@@ -47,7 +48,6 @@
     position:relative;
     overflow-x:hidden;
   }
-  /* starfield behind phone on desktop */
   body::before{
     content:"";
     position:fixed; inset:0;
@@ -160,7 +160,6 @@
     border-radius:3px;
   }
 
-  /* Typography helpers */
   h1,h2,h3,p{margin:0;}
   .eyebrow{
     font-size:12.5px;
@@ -191,7 +190,6 @@
   .spacer-lg{height:40px;}
   .grow{flex:1 1 auto;}
 
-  /* Buttons */
   .btn{
     display:flex;
     align-items:center;
@@ -235,7 +233,6 @@
     width:auto;
   }
 
-  /* Cards */
   .card{
     background:var(--card);
     border:1px solid var(--card-border);
@@ -249,14 +246,14 @@
   .home-logo{
     display:flex; flex-direction:column; align-items:center;
     text-align:center;
-    margin-top:26px;
+    margin-top:20px;
   }
   .moon-badge{
-    width:112px; height:112px;
+    width:104px; height:104px;
     border-radius:50%;
     background:radial-gradient(circle at 35% 30%, #3a2f66, #17112e 70%);
     display:flex; align-items:center; justify-content:center;
-    font-size:52px;
+    font-size:48px;
     box-shadow:0 0 0 1px rgba(232,199,102,0.25), 0 0 60px rgba(139,92,246,0.35);
     animation:floatY 4.5s ease-in-out infinite;
   }
@@ -265,10 +262,10 @@
     50%{transform:translateY(-8px);}
   }
   .brand-title{
-    font-size:34px;
+    font-size:32px;
     font-weight:800;
     letter-spacing:3px;
-    margin-top:22px;
+    margin-top:18px;
     background:linear-gradient(135deg, var(--gold-2), var(--gold));
     -webkit-background-clip:text;
     background-clip:text;
@@ -281,7 +278,7 @@
     letter-spacing:0.5px;
   }
   .tagline-card{
-    margin-top:34px;
+    margin-top:26px;
     text-align:center;
     padding:20px;
   }
@@ -309,7 +306,6 @@
   }
   .feature-chip .fc-icon{font-size:20px; display:block; margin-bottom:4px;}
 
-  /* role count summary */
   .role-summary{
     display:grid;
     grid-template-columns:1fr 1fr;
@@ -327,7 +323,6 @@
   .role-sum-item .ri-num{font-size:18px; font-weight:700; color:var(--text-main);}
   .role-sum-item .ri-label{font-size:11.5px; color:var(--text-dim);}
 
-  /* player chip list */
   .player-list{
     display:flex; flex-direction:column; gap:10px;
     margin-top:14px;
@@ -356,9 +351,13 @@
   .p-name{font-size:14.5px; font-weight:500; flex:1;}
   .p-status{font-size:11.5px; color:var(--green); display:flex; align-items:center; gap:5px;}
   .p-status.pending{color:var(--text-faint);}
+  .p-status.issue{color:var(--amber);}
   .dot{width:6px; height:6px; border-radius:50%; background:currentColor;}
+  .host-badge{
+    font-size:9.5px; padding:2px 8px; border-radius:10px;
+    background:rgba(232,199,102,0.18); color:var(--gold-2); margin-left:2px; letter-spacing:0.5px;
+  }
 
-  /* lobby */
   .room-code{
     text-align:center;
     margin-top:10px;
@@ -374,45 +373,19 @@
     border:1px dashed rgba(232,199,102,0.5);
     border-radius:12px;
   }
-
-  /* reveal card (pass device) */
-  .reveal-stage{
-    flex:1;
-    display:flex; flex-direction:column;
-    align-items:center; justify-content:center;
-    text-align:center;
-  }
-  .reveal-progress{
-    font-size:12.5px; color:var(--text-faint); letter-spacing:1px;
-  }
-  .pass-card{
-    width:100%;
-    margin-top:22px;
-    padding:34px 22px;
-    border-radius:26px;
-    background:linear-gradient(160deg, var(--bg-panel-2), #100c22);
+  .qr-mock{
+    width:120px; height:120px; margin:16px auto 0;
+    border-radius:16px;
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.07) 0 7px, transparent 7px 14px),
+      #17122c;
     border:1px solid var(--card-border);
-    display:flex; flex-direction:column; align-items:center;
-    animation:cardPop .4s ease both;
-  }
-  @keyframes cardPop{
-    from{opacity:0; transform:scale(0.92);}
-    to{opacity:1; transform:scale(1);}
-  }
-  .pass-avatar{
-    width:84px; height:84px;
-    border-radius:50%;
     display:flex; align-items:center; justify-content:center;
-    font-size:30px; font-weight:700;
-    color:#1c1530;
-    margin-bottom:16px;
-    box-shadow:0 0 0 5px rgba(255,255,255,0.05);
+    font-size:11px; color:var(--text-faint); letter-spacing:3px;
   }
-  .pass-name{font-size:21px; font-weight:600;}
-  .pass-hint{font-size:13px; color:var(--text-dim); margin-top:6px; line-height:1.6;}
 
   .role-reveal-card{
-    width:100%; margin-top:22px; padding:30px 22px;
+    width:100%; margin-top:18px; padding:30px 22px;
     border-radius:26px;
     text-align:center;
     animation:flipIn .45s ease both;
@@ -432,7 +405,6 @@
   .team-village{background:rgba(76,175,125,0.16); color:#7fd9a8; border:1px solid rgba(76,175,125,0.4);}
   .role-reveal-card .ric-desc{margin-top:16px; font-size:13.5px; color:var(--text-dim); line-height:1.7;}
 
-  /* night intro / morning */
   .center-stage{
     flex:1;
     display:flex; flex-direction:column;
@@ -443,7 +415,28 @@
   .stage-title{font-size:25px; font-weight:700; margin-top:18px;}
   .stage-sub{font-size:14px; color:var(--text-dim); margin-top:10px; line-height:1.7; max-width:280px;}
 
-  /* selection grid */
+  .phase-header{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:10px;
+  }
+  .phase-tag{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:12.5px; font-weight:600; color:var(--text-dim);
+    letter-spacing:0.5px;
+  }
+  .turn-badge{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:7px 15px; border-radius:20px; font-size:12.5px; font-weight:600;
+    margin-top:10px;
+  }
+  .turn-badge.your-turn{ background:rgba(232,199,102,0.16); color:var(--gold-2); border:1px solid rgba(232,199,102,0.45); animation:pulseGlow 1.8s ease-in-out infinite; }
+  .turn-badge.waiting{ background:rgba(255,255,255,0.05); color:var(--text-dim); border:1px solid var(--card-border);}
+  .turn-badge.dead{ background:rgba(224,82,74,0.1); color:#f0928c; border:1px solid rgba(224,82,74,0.3);}
+  @keyframes pulseGlow{
+    0%,100%{box-shadow:0 0 0 0 rgba(232,199,102,0.35);}
+    50%{box-shadow:0 0 0 6px rgba(232,199,102,0);}
+  }
+
   .select-grid{
     display:grid;
     grid-template-columns:1fr 1fr;
@@ -475,7 +468,6 @@
   .banner-warn{background:rgba(224,82,74,0.14); border:1px solid rgba(224,82,74,0.4); color:#f3b3ae;}
   .banner-info{background:rgba(139,92,246,0.14); border:1px solid rgba(139,92,246,0.4); color:#d7c8fb;}
 
-  /* discussion timer */
   .timer-ring-wrap{
     display:flex; align-items:center; justify-content:center;
     margin-top:8px;
@@ -491,8 +483,8 @@
     font-size:12.5px;
   }
   .p-chip .avatar{width:24px; height:24px; font-size:11px;}
+  .p-chip.chip-dead{opacity:0.4; text-decoration:line-through;}
 
-  /* vote result bars */
   .vote-bar-row{margin-top:12px;}
   .vote-bar-row .vbr-top{display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;}
   .vote-bar-track{
@@ -507,7 +499,6 @@
   }
   .vote-bar-fill.eliminated{background:linear-gradient(90deg, var(--blood-deep), var(--blood));}
 
-  /* roster / gameover */
   .roster-row{
     display:flex; align-items:center; gap:12px;
     background:var(--card); border:1px solid var(--card-border);
@@ -522,17 +513,13 @@
   .roster-badge.dead{background:rgba(224,82,74,0.15); color:#f0928c; border:1px solid rgba(224,82,74,0.35);}
 
   .win-banner{
-    text-align:center; padding:30px 10px 10px;
+    text-align:center; padding:26px 10px 10px;
   }
-  .win-banner .wb-icon{font-size:70px;}
+  .win-banner .wb-icon{font-size:66px;}
   .win-banner .wb-title{font-size:27px; font-weight:800; margin-top:10px;}
   .win-banner .wb-sub{font-size:14px; color:var(--text-dim); margin-top:8px; line-height:1.6;}
   .win-village .wb-title{color:var(--gold-2);}
   .win-werewolf .wb-title{color:#f38b84;}
-
-  .progress-dots{display:flex; gap:6px; justify-content:center; margin-top:14px;}
-  .progress-dots span{width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.15);}
-  .progress-dots span.done{background:var(--gold);}
 
   .footer-note{
     text-align:center; font-size:11px; color:var(--text-faint);
@@ -540,6 +527,43 @@
   }
 
   ::-webkit-scrollbar{width:0; height:0;}
+
+  /* Developer multiplayer simulator */
+  .dev-toolbar{
+    position:absolute; left:0; right:0; bottom:0;
+    z-index:80;
+    background:rgba(9,7,19,0.94);
+    backdrop-filter:blur(14px);
+    border-top:1px solid rgba(232,199,102,0.28);
+    border-radius:18px 18px 0 0;
+    transform:translateY(calc(100% - 30px));
+    transition:transform .28s ease;
+  }
+  .dev-toolbar.open{transform:translateY(0);}
+  .dt-tab{
+    height:30px;
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    cursor:pointer;
+    font-size:10.5px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--gold);
+  }
+  .dt-chevron{font-size:10px; transition:transform .25s ease;}
+  .dev-toolbar.open .dt-chevron{transform:rotate(180deg);}
+  .dt-panel{padding:2px 16px 14px;}
+  .dt-current{font-size:12.5px; color:var(--text-dim); margin-bottom:8px;}
+  .dt-current b{color:var(--gold-2);}
+  .dt-players{display:flex; flex-wrap:wrap; gap:6px;}
+  .dt-player-btn{
+    padding:6px 10px; border-radius:10px; font-size:11.5px;
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);
+    color:var(--text-dim); cursor:pointer; display:flex; align-items:center; gap:5px;
+  }
+  .dt-player-btn.active{background:rgba(232,199,102,0.16); border-color:var(--gold); color:var(--gold-2);}
+  .dt-player-btn.dt-dead{opacity:0.5;}
+  .dt-conn-dot{width:6px; height:6px; border-radius:50%; background:var(--green); flex:0 0 auto;}
+  .dt-conn-dot.issue{background:var(--amber);}
+  .dt-actions-row{display:flex; gap:8px; margin-top:10px;}
+  .dt-actions-row .btn-small{flex:1;}
 
   @media (max-width: 430px), (max-height: 900px) and (pointer:coarse){
     body{padding:0; align-items:stretch; justify-content:stretch;}
@@ -552,7 +576,7 @@
 </style>
 </head>
 <body>
-<div class="phone">
+<div class="phone" id="phoneRoot">
   <div class="notch"></div>
   <div class="statusbar">
     <span id="clockText">21:09</span>
@@ -563,9 +587,7 @@
     </div>
   </div>
 
-  <div class="screen-area" id="screenArea">
-
-    <!-- HOME -->
+  <div class="screen-area">
     <section class="screen active" id="screen-home">
       <div class="home-logo">
         <div class="moon-badge">🐺</div>
@@ -576,118 +598,33 @@
         <p>เล่น <b>Werewolf</b> กับเพื่อนได้<br>โดย<b>ไม่ต้องมีคนคุมเกม</b></p>
       </div>
       <div class="feature-row">
-        <div class="feature-chip"><span class="fc-icon">🎭</span>แจกบทบาทอัตโนมัติ</div>
-        <div class="feature-chip"><span class="fc-icon">🌙</span>คุมจังหวะกลางคืน</div>
-        <div class="feature-chip"><span class="fc-icon">🗳️</span>โหวตในแอป</div>
+        <div class="feature-chip"><span class="fc-icon">📱</span>คนละเครื่อง</div>
+        <div class="feature-chip"><span class="fc-icon">🎭</span>บทบาทเป็นส่วนตัว</div>
+        <div class="feature-chip"><span class="fc-icon">🗳️</span>โหวตพร้อมกัน</div>
       </div>
       <div class="grow"></div>
-      <button class="btn btn-primary" data-action="go-setup">เริ่มสร้างเกม</button>
-      <div class="footer-note">Prototype • ผู้เล่นจำลอง 8 คน</div>
+      <button class="btn btn-primary" data-action="start-from-home">สร้างห้องเกม</button>
+      <div class="footer-note">Prototype V2 • จำลองผู้เล่น 8 เครื่อง</div>
     </section>
 
-    <!-- SETUP -->
-    <section class="screen" id="screen-setup">
-      <div class="eyebrow">ขั้นตอนที่ 1</div>
-      <div class="title-lg">ตั้งค่าผู้เล่นและบทบาท</div>
-      <p class="subtitle">ระบบจะสุ่มแจกบทบาทให้ผู้เล่นแต่ละคนแบบปกปิด เมื่อเข้าห้องรอครบแล้วโฮสต์สามารถเริ่มเกมได้ทันที</p>
-
-      <div class="role-summary">
-        <div class="role-sum-item"><span class="ri-icon">🐺</span><div><div class="ri-num">2</div><div class="ri-label">มนุษย์หมาป่า</div></div></div>
-        <div class="role-sum-item"><span class="ri-icon">🔮</span><div><div class="ri-num">1</div><div class="ri-label">ผู้หยั่งรู้</div></div></div>
-        <div class="role-sum-item"><span class="ri-icon">💉</span><div><div class="ri-num">1</div><div class="ri-label">หมอ</div></div></div>
-        <div class="role-sum-item"><span class="ri-icon">👤</span><div><div class="ri-num">4</div><div class="ri-label">ชาวบ้าน</div></div></div>
-      </div>
-
-      <div class="spacer-sm"></div>
-      <div class="subtitle" style="margin-top:4px;">ผู้เล่นทั้งหมด 8 คน</div>
-      <div class="player-list" id="setupPlayerList"></div>
-
-      <div class="grow"></div>
-      <button class="btn btn-primary" data-action="go-lobby">เข้าห้องรอ</button>
-    </section>
-
-    <!-- LOBBY -->
-    <section class="screen" id="screen-lobby">
-      <div class="eyebrow">ขั้นตอนที่ 2</div>
-      <div class="title-lg">ห้องรอ</div>
-      <div class="room-code">
-        <span class="subtitle">รหัสห้องสำหรับเพื่อน</span><br>
-        <span class="code">WOLF88</span>
-      </div>
-      <div class="spacer-sm"></div>
-      <div class="player-list" id="lobbyPlayerList"></div>
-      <div class="grow"></div>
-      <button class="btn btn-primary" id="lobbyStartBtn" data-action="go-reveal" disabled>เริ่มเกม (โฮสต์)</button>
-    </section>
-
-    <!-- ROLE REVEAL -->
-    <section class="screen" id="screen-reveal">
-      <div class="eyebrow">ขั้นตอนที่ 3</div>
-      <div class="title-lg">แจกบทบาท</div>
-      <div class="reveal-stage" id="revealStage"></div>
-    </section>
-
-    <!-- NIGHT INTRO -->
-    <section class="screen" id="screen-night-intro">
-      <div class="center-stage" id="nightIntroStage"></div>
-      <button class="btn btn-primary" data-action="start-night">เริ่มการกระทำกลางคืน</button>
-    </section>
-
-    <!-- NIGHT ROLE ACTION (dynamic) -->
-    <section class="screen" id="screen-night-action">
-      <div class="eyebrow" id="nightActionEyebrow">กลางคืน</div>
-      <div id="nightActionBody"></div>
-    </section>
-
-    <!-- MORNING -->
-    <section class="screen" id="screen-morning">
-      <div class="center-stage" id="morningStage"></div>
-      <button class="btn btn-primary" data-action="morning-continue">ตรวจสอบสถานการณ์</button>
-    </section>
-
-    <!-- DISCUSSION -->
-    <section class="screen" id="screen-discussion">
-      <div class="eyebrow">ตอนเช้า</div>
-      <div class="title-lg">เวลาพูดคุย</div>
-      <p class="subtitle">ให้ผู้เล่นที่ยังมีชีวิตช่วยกันสืบหาว่าใครคือมนุษย์หมาป่า ก่อนเข้าสู่รอบโหวต</p>
-      <div class="center-stage" style="flex:0 0 auto; padding:20px 0;">
-        <div class="timer-ring-wrap">
-          <div>
-            <div class="timer-num" id="timerNum">30</div>
-            <div class="timer-label">วินาที</div>
-          </div>
-        </div>
-      </div>
-      <div class="chip-row" id="discussionAliveList"></div>
-      <div class="grow"></div>
-      <button class="btn btn-primary" data-action="go-voting">ไปโหวตเลย</button>
-    </section>
-
-    <!-- VOTING (dynamic) -->
-    <section class="screen" id="screen-voting">
-      <div class="eyebrow">โหวต</div>
-      <div id="votingBody"></div>
-    </section>
-
-    <!-- VOTE RESULT -->
-    <section class="screen" id="screen-vote-result">
-      <div class="eyebrow">ผลโหวต</div>
-      <div class="title-lg">ผลการโหวตวันนี้</div>
-      <div id="voteResultBody"></div>
-      <div class="grow"></div>
-      <button class="btn btn-primary" data-action="vote-result-continue">ตรวจสอบสถานการณ์</button>
-    </section>
-
-    <!-- GAME OVER -->
-    <section class="screen" id="screen-gameover">
-      <div id="gameoverBanner"></div>
-      <div class="subtitle" style="margin-top:14px;">บทบาททั้งหมด</div>
-      <div id="rosterList"></div>
-      <div class="spacer-md"></div>
-      <button class="btn btn-primary" data-action="play-again">เล่นอีกครั้ง</button>
-    </section>
-
+    <section class="screen" id="appRoot"></section>
   </div>
+
+  <div class="dev-toolbar" id="devToolbar">
+    <div class="dt-tab" data-action="dt-toggle">
+      <span>🛠 โหมดทดสอบ (Developer Simulator)</span>
+      <span class="dt-chevron">▲</span>
+    </div>
+    <div class="dt-panel">
+      <div class="dt-current">ผู้เล่นปัจจุบัน: <b id="dtCurrentName">Earth</b></div>
+      <div class="dt-players" id="dtPlayers"></div>
+      <div class="dt-actions-row">
+        <button class="btn btn-ghost btn-small" data-action="dt-toggle-conn">จำลองปัญหาการเชื่อมต่อ</button>
+        <button class="btn btn-ghost btn-small" data-action="reset-game">รีเซ็ตเกม</button>
+      </div>
+    </div>
+  </div>
+
   <div class="home-indicator"><span></span></div>
 </div>
 
@@ -695,6 +632,10 @@
 (function(){
   "use strict";
 
+  /* =========================================================
+     PLAYER DATA (structured so role assignment can move to a
+     random generator later without touching the rest of the app)
+  ========================================================= */
   var PLAYER_ORDER = ["Earth","Beam","Nan","Mark","Ploy","James","Mint","Golf"];
   var ROLE_MAP = {
     Beam:"werewolf", Nan:"werewolf",
@@ -703,242 +644,485 @@
     Earth:"villager", Mark:"villager", James:"villager", Golf:"villager"
   };
   var AVATAR_COLORS = ["#e8c766","#8b5cf6","#e0524a","#4caf7d","#5aa9e6","#e69bd6","#f0a05a","#7fd4c1"];
+  var HOST_ID = "Earth";
+  var ROOM_CODE = "W7K9P";
+  var DISCUSSION_SECONDS = 120;
 
   var ROLES = {
     werewolf: {th:"มนุษย์หมาป่า", icon:"🐺", team:"werewolf", teamTh:"ทีมหมาป่า",
-      desc:"ทุกคืน ตื่นขึ้นมาพร้อมเพื่อนหมาป่าเพื่อเลือกกำจัดผู้เล่นหนึ่งคน ภารกิจคือกำจัดชาวบ้านให้เหลือจำนวนเท่ากับฝั่งหมาป่า"},
+      desc:"ทุกคืน เลือกผู้เล่นหนึ่งคนร่วมกับหมาป่าตัวอื่นเพื่อกำจัด ภารกิจคือกำจัดชาวบ้านให้เหลือจำนวนเท่ากับฝั่งหมาป่า"},
     seer: {th:"ผู้หยั่งรู้", icon:"🔮", team:"village", teamTh:"ทีมชาวบ้าน",
-      desc:"ทุกคืน สามารถตรวจสอบผู้เล่นหนึ่งคนเพื่อดูว่าเป็นมนุษย์หมาป่าหรือไม่"},
-    doctor: {th:"หมอ", icon:"💉", team:"village", teamTh:"ทีมชาวบ้าน",
-      desc:"ทุกคืน สามารถปกป้องผู้เล่นหนึ่งคน (รวมถึงตัวเอง) จากการถูกหมาป่าทำร้าย"},
-    villager: {th:"ชาวบ้าน", icon:"👤", team:"village", teamTh:"ทีมชาวบ้าน",
-      desc:"ไม่มีความสามารถพิเศษ ใช้การสังเกตและพูดคุยเพื่อช่วยหาตัวมนุษย์หมาป่า"}
+      desc:"ทุกคืน ตรวจสอบผู้เล่นหนึ่งคนเพื่อดูว่าเป็นมนุษย์หมาป่าหรือไม่"},
+    doctor: {th:"หมอ", icon:"🧑‍⚕️", team:"village", teamTh:"ทีมชาวบ้าน",
+      desc:"ทุกคืน ปกป้องผู้เล่นหนึ่งคนจากการถูกหมาป่าทำร้าย"},
+    villager: {th:"ชาวบ้าน", icon:"👨", team:"village", teamTh:"ทีมชาวบ้าน",
+      desc:"หน้าที่ของคุณคือช่วยตามหามนุษย์หมาป่า ใช้การสังเกตและพูดคุยเพื่อหาตัวมนุษย์หมาป่า"}
   };
 
-  var NIGHT_STEPS = ["werewolf","seer","doctor"];
+  /* =========================================================
+     GAME STATE — single source of truth shared by every
+     simulated device. UI never mutates it directly.
+  ========================================================= */
+  var gameState = null;
+  var currentViewPlayerId = HOST_ID;
+  var pendingSelection = null;
+  var discussionTimerHandle = null;
+  var appStarted = false;
 
-  var state = null;
-
-  function freshState(){
-    var players = PLAYER_ORDER.map(function(name, i){
-      return {
-        name: name,
-        role: ROLE_MAP[name],
-        alive: true,
-        color: AVATAR_COLORS[i % AVATAR_COLORS.length]
-      };
-    });
+  function createInitialGameState(){
     return {
-      players: players,
-      night: 1,
-      revealIndex: 0,
-      revealFlipped: false,
-      nightStep: 0,
-      wolfTargetName: null,
-      doctorProtectName: null,
-      seerTargetName: null,
-      seerRevealed: false,
-      lastDeathName: undefined,
-      voteOrder: [],
-      voteVoterIndex: 0,
+      phase: "lobby",
+      currentNight: 1,
+      players: PLAYER_ORDER.map(function(name, i){
+        return {
+          id: name,
+          name: name,
+          role: ROLE_MAP[name],
+          alive: true,
+          connectionStatus: "connected",
+          roleRevealed: false,
+          color: AVATAR_COLORS[i % AVATAR_COLORS.length]
+        };
+      }),
+      nightActions: freshNightActions(),
       votes: {},
-      eliminatedName: null,
-      eliminatedTie: false,
-      winner: null,
-      timerHandle: null
+      lastNightResult: null,
+      eliminatedToday: null,
+      discussionSecondsLeft: DISCUSSION_SECONDS,
+      winner: null
     };
   }
 
-  function byName(name){
-    for (var i=0;i<state.players.length;i++){
-      if (state.players[i].name === name) return state.players[i];
+  function freshNightActions(){
+    return {
+      werewolf: { submissions: {} },
+      seer: { targetId: null, submittedBy: null, acknowledged: false },
+      doctor: { targetId: null, submittedBy: null }
+    };
+  }
+
+  /* ---------- Player state helpers ---------- */
+  function getPlayerById(id){
+    for (var i=0;i<gameState.players.length;i++){
+      if (gameState.players[i].id === id) return gameState.players[i];
     }
     return null;
   }
-  function alivePlayers(){ return state.players.filter(function(p){return p.alive;}); }
-  function aliveByRole(role){ return alivePlayers().filter(function(p){return p.role===role;}); }
+  function getAlivePlayers(){ return gameState.players.filter(function(p){ return p.alive; }); }
+  function aliveByRole(role){ return getAlivePlayers().filter(function(p){ return p.role === role; }); }
+  function nightRoleOf(role){ return (role === "werewolf" || role === "seer" || role === "doctor") ? role : null; }
   function initials(name){ return name.charAt(0).toUpperCase(); }
-
-  function avatarHTML(p, size){
-    var style = "background:"+p.color+";" + (size ? "width:"+size+"px;height:"+size+"px;font-size:"+Math.round(size*0.36)+"px;" : "");
-    return '<div class="avatar" style="'+style+'">'+initials(p.name)+'</div>';
-  }
-
-  function showScreen(id){
-    var all = document.querySelectorAll('.screen');
-    for (var i=0;i<all.length;i++){ all[i].classList.remove('active'); }
-    var target = document.getElementById(id);
-    target.classList.add('active');
-    target.scrollTop = 0;
-  }
-
   function escapeHTML(s){
     return String(s).replace(/[&<>"']/g, function(c){
       return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
     });
   }
-
-  /* ---------- SETUP ---------- */
-  function renderSetupList(){
-    var html = state.players.map(function(p){
-      return '<div class="player-row">'+avatarHTML(p)+'<span class="p-name">'+escapeHTML(p.name)+'</span><span class="p-status pending"><span class="dot"></span>รอเข้าห้อง</span></div>';
-    }).join("");
-    document.getElementById('setupPlayerList').innerHTML = html;
+  function avatarHTML(p, size){
+    var style = "background:"+p.color+";" + (size ? "width:"+size+"px;height:"+size+"px;font-size:"+Math.round(size*0.36)+"px;" : "");
+    return '<div class="avatar" style="'+style+'">'+initials(p.name)+'</div>';
   }
 
-  /* ---------- LOBBY ---------- */
-  function renderLobbyList(){
-    var html = state.players.map(function(p, i){
-      return '<div class="player-row" style="animation-delay:'+(i*0.09)+'s">'+avatarHTML(p)+'<span class="p-name">'+escapeHTML(p.name)+'</span><span class="p-status"><span class="dot"></span>เข้าร่วมแล้ว</span></div>';
-    }).join("");
-    document.getElementById('lobbyPlayerList').innerHTML = html;
-    var btn = document.getElementById('lobbyStartBtn');
-    btn.disabled = true;
-    setTimeout(function(){ btn.disabled = false; }, state.players.length*90 + 250);
+  /* =========================================================
+     PHASE MANAGEMENT
+  ========================================================= */
+  function setGamePhase(phase){
+    gameState.phase = phase;
+    render();
   }
 
-  /* ---------- ROLE REVEAL ---------- */
-  function renderReveal(){
-    var stage = document.getElementById('revealStage');
-    var p = state.players[state.revealIndex];
-    var progress = '<div class="reveal-progress">ผู้เล่น '+(state.revealIndex+1)+' / '+state.players.length+'</div>';
+  function nextPhase(){
+    if (checkWinCondition()){
+      setGamePhase("victory");
+      return;
+    }
+    if (gameState.phase === "day"){
+      setGamePhase("discussion");
+      startDiscussionTimer();
+    } else if (gameState.phase === "vote_result"){
+      gameState.currentNight++;
+      setGamePhase("night");
+    }
+  }
 
-    if (!state.revealFlipped){
-      stage.innerHTML = progress +
-        '<div class="pass-card">'+
-          avatarHTML(p, 84).replace('avatar"','avatar" style="font-size:30px;background:'+p.color+';"')+
-          '<div class="pass-name">ส่งมือถือให้<br>'+escapeHTML(p.name)+'</div>'+
-          '<div class="pass-hint">เมื่อพร้อมแล้ว ให้ '+escapeHTML(p.name)+' แตะปุ่มด้านล่างเพื่อดูบทบาทของตัวเอง</div>'+
-        '</div>'+
-        '<div class="spacer-md"></div>'+
-        '<button class="btn btn-primary" data-action="reveal-tap">ฉันคือ '+escapeHTML(p.name)+' — แตะเพื่อดูบทบาท</button>';
+  function checkWinCondition(){
+    var alive = getAlivePlayers();
+    var wolves = alive.filter(function(p){ return p.role === "werewolf"; }).length;
+    var others = alive.length - wolves;
+    if (wolves === 0){ gameState.winner = "village"; return true; }
+    if (wolves >= others){ gameState.winner = "werewolf"; return true; }
+    gameState.winner = null;
+    return false;
+  }
+
+  /* =========================================================
+     GAME ACTIONS
+  ========================================================= */
+  function hostStartGame(){
+    if (currentViewPlayerId !== HOST_ID) return;
+    setGamePhase("role_reveal");
+  }
+
+  function acknowledgeRoleReveal(playerId){
+    var p = getPlayerById(playerId);
+    if (!p || p.roleRevealed) return;
+    p.roleRevealed = true;
+    if (gameState.players.every(function(pl){ return pl.roleRevealed; })){
+      setGamePhase("night");
     } else {
+      render();
+    }
+  }
+
+  function performNightAction(playerId, targetId){
+    var p = getPlayerById(playerId);
+    if (!p || !p.alive) return;
+    var role = nightRoleOf(p.role);
+    if (!role) return;
+    if (role === "werewolf"){
+      gameState.nightActions.werewolf.submissions[playerId] = targetId;
+    } else if (role === "seer"){
+      gameState.nightActions.seer.targetId = targetId;
+      gameState.nightActions.seer.submittedBy = playerId;
+      gameState.nightActions.seer.acknowledged = false;
+    } else if (role === "doctor"){
+      gameState.nightActions.doctor.targetId = targetId;
+      gameState.nightActions.doctor.submittedBy = playerId;
+    }
+  }
+
+  function acknowledgeSeerResult(){
+    gameState.nightActions.seer.acknowledged = true;
+    maybeProcessNight();
+    render();
+  }
+
+  function allNightActionsDone(){
+    var wolves = aliveByRole("werewolf");
+    var wolfDone = wolves.every(function(w){
+      return gameState.nightActions.werewolf.submissions[w.id] !== undefined;
+    });
+    var seer = aliveByRole("seer")[0];
+    var seerDone = !seer || (gameState.nightActions.seer.submittedBy && gameState.nightActions.seer.acknowledged);
+    var doctor = aliveByRole("doctor")[0];
+    var doctorDone = !doctor || !!gameState.nightActions.doctor.submittedBy;
+    return wolfDone && seerDone && doctorDone;
+  }
+
+  function maybeProcessNight(){
+    if (allNightActionsDone()) processNight();
+  }
+
+  function resolveWolfTarget(){
+    var subs = gameState.nightActions.werewolf.submissions;
+    var counts = {};
+    var order = [];
+    Object.keys(subs).forEach(function(pid){
+      var t = subs[pid];
+      if (counts[t] === undefined){ counts[t] = 0; order.push(t); }
+      counts[t]++;
+    });
+    if (order.length === 0) return null;
+    var best = order[0];
+    order.forEach(function(t){ if (counts[t] > counts[best]) best = t; });
+    return best;
+  }
+
+  function processNight(){
+    var wolfTarget = resolveWolfTarget();
+    var doctorTarget = gameState.nightActions.doctor.targetId;
+    var deaths = [];
+    if (wolfTarget && wolfTarget !== doctorTarget){
+      var victim = getPlayerById(wolfTarget);
+      victim.alive = false;
+      deaths.push({ id: victim.id, name: victim.name, role: victim.role });
+    }
+    gameState.lastNightResult = { deaths: deaths };
+    gameState.nightActions = freshNightActions();
+    setGamePhase("day");
+  }
+
+  function submitVote(voterId, targetId){
+    var voter = getPlayerById(voterId);
+    if (!voter || !voter.alive) return;
+    if (gameState.votes[voterId] !== undefined) return;
+    gameState.votes[voterId] = targetId;
+    if (allAliveVoted()) processVoting();
+    render();
+  }
+
+  function allAliveVoted(){
+    return getAlivePlayers().every(function(p){ return gameState.votes[p.id] !== undefined; });
+  }
+
+  function processVoting(){
+    var counts = {};
+    Object.keys(gameState.votes).forEach(function(voterId){
+      var t = gameState.votes[voterId];
+      counts[t] = (counts[t] || 0) + 1;
+    });
+    var max = -1, leaders = [];
+    getAlivePlayers().forEach(function(p){
+      var c = counts[p.id] || 0;
+      if (c > max){ max = c; leaders = [p.id]; }
+      else if (c === max){ leaders.push(p.id); }
+    });
+    gameState.lastVoteCounts = counts;
+    if (max <= 0 || leaders.length > 1){
+      gameState.eliminatedToday = null;
+    } else {
+      var elim = getPlayerById(leaders[0]);
+      elim.alive = false;
+      gameState.eliminatedToday = { id: elim.id, name: elim.name, role: elim.role };
+    }
+    setGamePhase("vote_result");
+  }
+
+  function startDiscussionTimer(){
+    gameState.discussionSecondsLeft = DISCUSSION_SECONDS;
+    if (discussionTimerHandle) clearInterval(discussionTimerHandle);
+    discussionTimerHandle = setInterval(function(){
+      gameState.discussionSecondsLeft--;
+      if (gameState.discussionSecondsLeft <= 0){
+        clearInterval(discussionTimerHandle);
+        discussionTimerHandle = null;
+        setGamePhase("voting");
+        return;
+      }
+      if (gameState.phase === "discussion") render();
+    }, 1000);
+  }
+
+  function hostStartVoting(){
+    if (currentViewPlayerId !== HOST_ID) return;
+    if (discussionTimerHandle){ clearInterval(discussionTimerHandle); discussionTimerHandle = null; }
+    gameState.votes = {};
+    setGamePhase("voting");
+  }
+
+  function resetGame(){
+    if (discussionTimerHandle){ clearInterval(discussionTimerHandle); discussionTimerHandle = null; }
+    gameState = createInitialGameState();
+    currentViewPlayerId = HOST_ID;
+    pendingSelection = null;
+    render();
+  }
+
+  /* =========================================================
+     PLAYER VIEW — the only place that decides what a given
+     player is allowed to see. Private info never leaks here.
+  ========================================================= */
+  function getPlayerView(playerId){
+    var player = getPlayerById(playerId);
+    var view = {
+      playerId: playerId,
+      player: player,
+      alive: player.alive,
+      isHost: playerId === HOST_ID,
+      phase: gameState.phase,
+      night: gameState.currentNight
+    };
+
+    if (gameState.phase === "night"){
+      if (!player.alive){
+        view.nightSubview = "dead";
+      } else {
+        var role = nightRoleOf(player.role);
+        if (!role){
+          view.nightSubview = "no_action";
+        } else if (role === "werewolf"){
+          var submitted = gameState.nightActions.werewolf.submissions[playerId];
+          if (submitted === undefined){
+            view.nightSubview = "acting";
+            view.nightRole = "werewolf";
+            view.options = getAlivePlayers().filter(function(p){ return p.role !== "werewolf"; });
+          } else {
+            view.nightSubview = "submitted";
+            view.chosenName = getPlayerById(submitted).name;
+          }
+        } else if (role === "seer"){
+          var seerState = gameState.nightActions.seer;
+          if (seerState.submittedBy !== playerId){
+            view.nightSubview = "acting";
+            view.nightRole = "seer";
+            view.options = getAlivePlayers().filter(function(p){ return p.id !== playerId; });
+          } else if (!seerState.acknowledged){
+            view.nightSubview = "seer_result";
+            var checked = getPlayerById(seerState.targetId);
+            view.checkedName = checked.name;
+            view.checkedIsWerewolf = checked.role === "werewolf";
+          } else {
+            view.nightSubview = "submitted";
+            view.chosenName = getPlayerById(seerState.targetId).name;
+          }
+        } else if (role === "doctor"){
+          var docState = gameState.nightActions.doctor;
+          if (docState.submittedBy !== playerId){
+            view.nightSubview = "acting";
+            view.nightRole = "doctor";
+            view.options = getAlivePlayers();
+          } else {
+            view.nightSubview = "submitted";
+            view.chosenName = getPlayerById(docState.targetId).name;
+          }
+        }
+      }
+    }
+
+    if (gameState.phase === "voting"){
+      if (!player.alive){
+        view.votingSubview = "dead";
+      } else if (gameState.votes[playerId] !== undefined){
+        view.votingSubview = "submitted";
+      } else {
+        view.votingSubview = "acting";
+        view.options = getAlivePlayers().filter(function(p){ return p.id !== playerId; });
+      }
+    }
+
+    return view;
+  }
+
+  /* =========================================================
+     UI RENDERER
+  ========================================================= */
+  function phaseHeaderHTML(label, emoji){
+    return '<div class="phase-header"><span class="phase-tag">'+emoji+' '+label+'</span></div>';
+  }
+
+  function turnBadgeHTML(kind, text){
+    return '<div class="turn-badge '+kind+'">'+text+'</div>';
+  }
+
+  function renderLobbyScreen(view){
+    var rows = gameState.players.map(function(p, i){
+      var isHostRow = p.id === HOST_ID;
+      var statusClass = p.connectionStatus === "connected" ? "" : "issue";
+      var statusText = p.connectionStatus === "connected" ? "เชื่อมต่อแล้ว" : "การเชื่อมต่อมีปัญหา";
+      var statusIcon = p.connectionStatus === "connected" ? "●" : "⚠️";
+      return '<div class="player-row" style="animation-delay:'+(i*0.07)+'s">'+
+        avatarHTML(p)+
+        '<span class="p-name">'+escapeHTML(p.name)+(isHostRow?'<span class="host-badge">HOST</span>':'')+'</span>'+
+        '<span class="p-status '+statusClass+'">'+statusIcon+' '+statusText+'</span>'+
+      '</div>';
+    }).join("");
+
+    var startBtn;
+    if (view.isHost){
+      startBtn = '<button class="btn btn-primary" data-action="host-start-game">เริ่มเกม</button>';
+    } else {
+      startBtn = '<div class="result-banner banner-info" style="margin-top:0;">รอโฮสต์ (Earth) กด "เริ่มเกม"</div>';
+    }
+
+    return (
+      '<div class="eyebrow">ห้องของคุณ</div>'+
+      '<div class="title-lg">รหัสห้อง</div>'+
+      '<div class="room-code"><span class="code">'+ROOM_CODE+'</span></div>'+
+      '<div class="qr-mock">QR MOCK</div>'+
+      '<p class="subtitle" style="text-align:center;">ให้เพื่อนสแกน QR หรือกรอกรหัสห้องเพื่อเข้าร่วม</p>'+
+      '<div class="spacer-sm"></div>'+
+      '<div class="subtitle">จำนวนผู้เล่น: '+gameState.players.length+' / 8 คน</div>'+
+      '<div class="player-list">'+rows+'</div>'+
+      '<div class="spacer-md"></div>'+
+      startBtn
+    );
+  }
+
+  function renderRoleRevealScreen(view){
+    var p = view.player;
+    var revealedCount = gameState.players.filter(function(pl){ return pl.roleRevealed; }).length;
+    var total = gameState.players.length;
+
+    if (!p.roleRevealed){
       var role = ROLES[p.role];
-      var teamClass = role.team === 'werewolf' ? 'team-werewolf' : 'team-village';
-      stage.innerHTML = progress +
-        '<div class="role-reveal-card card '+(role.team==='werewolf'?'':'glow-gold')+'">'+
+      var teamClass = role.team === "werewolf" ? "team-werewolf" : "team-village";
+      return (
+        '<div class="eyebrow">บทบาทของคุณ</div>'+
+        '<div class="role-reveal-card card '+(role.team==="werewolf"?"":"glow-gold")+'">'+
           '<div class="ric-icon">'+role.icon+'</div>'+
           '<div class="ric-role">'+role.th+'</div>'+
           '<div class="ric-team '+teamClass+'">'+role.teamTh+'</div>'+
           '<div class="ric-desc">'+role.desc+'</div>'+
         '</div>'+
         '<div class="spacer-md"></div>'+
-        '<button class="btn btn-ghost" data-action="reveal-next">เข้าใจแล้ว ส่งต่อ →</button>';
+        '<button class="btn btn-primary" data-action="ack-role-reveal">เข้าใจแล้ว</button>'
+      );
     }
+
+    return (
+      '<div class="center-stage">'+
+        '<div class="big-emoji" style="font-size:48px;">✓</div>'+
+        '<div class="stage-title" style="font-size:20px;">เปิดบทบาทแล้ว</div>'+
+        '<div class="stage-sub">รอผู้เล่นคนอื่น...</div>'+
+        turnBadgeHTML("waiting", revealedCount+" / "+total+" คนเปิดบทบาทแล้ว")+
+      '</div>'
+    );
   }
 
-  function revealTap(){
-    state.revealFlipped = true;
-    renderReveal();
-  }
-  function revealNext(){
-    if (state.revealIndex < state.players.length - 1){
-      state.revealIndex++;
-      state.revealFlipped = false;
-      renderReveal();
-    } else {
-      startNightIntro();
-    }
-  }
+  function renderNightScreen(view){
+    var header = phaseHeaderHTML("คืนที่ "+view.night, "🌙");
+    var body = "";
 
-  /* ---------- NIGHT INTRO ---------- */
-  function startNightIntro(){
-    var stage = document.getElementById('nightIntroStage');
-    stage.innerHTML =
-      '<div class="big-emoji">🌙</div>'+
-      '<div class="stage-title">คืนที่ '+state.night+'</div>'+
-      '<div class="stage-sub">หมู่บ้านหลับใหลลง ทุกคนหลับตาลง<br>บทบาทต่าง ๆ กำลังจะตื่นขึ้นทีละบทบาท</div>';
-    showScreen('screen-night-intro');
-  }
-
-  /* ---------- NIGHT ACTIONS ---------- */
-  var pendingSelection = null;
-
-  function startNightActions(){
-    state.nightStep = 0;
-    state.wolfTargetName = null;
-    state.doctorProtectName = null;
-    state.seerTargetName = null;
-    state.seerRevealed = false;
-    renderNightStep();
-  }
-
-  function currentStepRole(){ return NIGHT_STEPS[state.nightStep]; }
-
-  function renderNightStep(){
-    if (state.nightStep >= NIGHT_STEPS.length){
-      resolveNight();
-      return;
-    }
-    var role = currentStepRole();
-    var actors = aliveByRole(role);
-    if (actors.length === 0){
-      state.nightStep++;
-      renderNightStep();
-      return;
-    }
-    pendingSelection = null;
-    var body = document.getElementById('nightActionBody');
-    var eyebrow = document.getElementById('nightActionEyebrow');
-    eyebrow.textContent = "คืนที่ " + state.night;
-
-    if (role === 'werewolf'){
-      var wolfNames = actors.map(function(a){return a.name;}).join(" และ ");
-      var options = alivePlayers().filter(function(p){ return p.role !== 'werewolf'; });
-      body.innerHTML =
-        '<div class="center-stage" style="flex:0 0 auto; padding:10px 0 4px;">'+
-          '<div class="big-emoji" style="font-size:48px;">🐺</div>'+
-          '<div class="stage-title" style="font-size:20px;">ส่งมือถือให้ '+escapeHTML(wolfNames)+'</div>'+
-          '<div class="stage-sub">เลือกผู้เล่นที่จะกำจัดในคืนนี้</div>'+
+    if (view.nightSubview === "dead"){
+      body =
+        '<div class="center-stage">'+
+          '<div class="big-emoji" style="font-size:48px;">💀</div>'+
+          '<div class="stage-title" style="font-size:20px;">คุณเสียชีวิตแล้ว</div>'+
+          '<div class="stage-sub">คุณสามารถรอดูผลของเกมต่อไปได้ แต่ไม่สามารถกระทำการใด ๆ ได้อีก</div>'+
+        '</div>';
+    } else if (view.nightSubview === "no_action"){
+      body =
+        '<div class="center-stage">'+
+          '<div class="big-emoji">🌙</div>'+
+          '<div class="stage-title">ทุกคนหลับตา</div>'+
+          '<div class="stage-sub">คุณไม่มีบทบาทที่ต้องทำในตอนกลางคืน</div>'+
+          turnBadgeHTML("waiting","รอผู้เล่นคนอื่น...")+
+        '</div>';
+    } else if (view.nightSubview === "acting"){
+      var meta = {
+        werewolf: { icon:"🐺", title:"ถึงตาของมนุษย์หมาป่า", prompt:"เลือกผู้เล่นที่ต้องการกำจัด", btnClass:"btn-danger", btnLabel:"ยืนยัน", action:"night-confirm" },
+        seer: { icon:"🔮", title:"ถึงตาของผู้หยั่งรู้", prompt:"เลือกผู้เล่นหนึ่งคนเพื่อตรวจสอบ", btnClass:"btn-primary", btnLabel:"ตรวจสอบ", action:"night-confirm" },
+        doctor: { icon:"🧑‍⚕️", title:"ถึงตาของหมอ", prompt:"เลือกผู้เล่นหนึ่งคนเพื่อปกป้อง", btnClass:"btn-primary", btnLabel:"ยืนยัน", action:"night-confirm" }
+      }[view.nightRole];
+      body =
+        '<div class="center-stage" style="flex:0 0 auto; padding:8px 0 4px;">'+
+          '<div class="big-emoji" style="font-size:48px;">'+meta.icon+'</div>'+
+          '<div class="stage-title" style="font-size:20px;">'+meta.title+'</div>'+
+          '<div class="stage-sub">'+meta.prompt+'</div>'+
+          turnBadgeHTML("your-turn","ถึงตาของคุณ")+
         '</div>'+
-        buildSelectGrid(options, 'wolf') +
+        buildSelectGrid(view.options)+
         '<div class="spacer-md"></div>'+
-        '<button class="btn btn-danger confirm-btn" data-action="confirm-wolf" disabled>ยืนยันเป้าหมาย</button>';
-    } else if (role === 'seer'){
-      if (!state.seerRevealed){
-        var seerOptions = alivePlayers().filter(function(p){ return p.role !== 'seer'; });
-        body.innerHTML =
-          '<div class="center-stage" style="flex:0 0 auto; padding:10px 0 4px;">'+
-            '<div class="big-emoji" style="font-size:48px;">🔮</div>'+
-            '<div class="stage-title" style="font-size:20px;">ส่งมือถือให้ '+escapeHTML(actors[0].name)+'</div>'+
-            '<div class="stage-sub">เลือกผู้เล่นที่ต้องการตรวจสอบ</div>'+
-          '</div>'+
-          buildSelectGrid(seerOptions, 'seer') +
-          '<div class="spacer-md"></div>'+
-          '<button class="btn btn-primary confirm-btn" data-action="confirm-seer" disabled>ตรวจสอบ</button>';
-      } else {
-        var target = byName(state.seerTargetName);
-        var isWolf = target.role === 'werewolf';
-        body.innerHTML =
-          '<div class="center-stage" style="flex:0 0 auto; padding:10px 0 4px;">'+
-            '<div class="big-emoji" style="font-size:48px;">🔮</div>'+
-            '<div class="stage-title" style="font-size:19px;">ผลการตรวจสอบ</div>'+
-          '</div>'+
-          '<div class="result-banner '+(isWolf?'banner-warn':'banner-safe')+'">'+
-            escapeHTML(target.name) + (isWolf ? ' คือ <b>มนุษย์หมาป่า!</b> 🐺' : ' <b>ไม่ใช่</b>มนุษย์หมาป่า')+
-          '</div>'+
-          '<div class="spacer-md"></div>'+
-          '<button class="btn btn-ghost" data-action="seer-next">เข้าใจแล้ว ส่งต่อ →</button>';
-      }
-    } else if (role === 'doctor'){
-      var docOptions = alivePlayers();
-      body.innerHTML =
-        '<div class="center-stage" style="flex:0 0 auto; padding:10px 0 4px;">'+
-          '<div class="big-emoji" style="font-size:48px;">💉</div>'+
-          '<div class="stage-title" style="font-size:20px;">ส่งมือถือให้ '+escapeHTML(actors[0].name)+'</div>'+
-          '<div class="stage-sub">เลือกผู้เล่นที่ต้องการปกป้องในคืนนี้ (เลือกตัวเองได้)</div>'+
+        '<button class="'+"btn "+meta.btnClass+' confirm-btn" data-action="'+meta.action+'" disabled>'+meta.btnLabel+'</button>';
+    } else if (view.nightSubview === "seer_result"){
+      body =
+        '<div class="center-stage" style="flex:0 0 auto; padding:8px 0 4px;">'+
+          '<div class="big-emoji" style="font-size:48px;">🔮</div>'+
+          '<div class="stage-title" style="font-size:19px;">ผลการตรวจสอบ</div>'+
         '</div>'+
-        buildSelectGrid(docOptions, 'doctor') +
+        '<div class="result-banner '+(view.checkedIsWerewolf?"banner-warn":"banner-safe")+'">'+
+          (view.checkedIsWerewolf
+            ? escapeHTML(view.checkedName)+' เป็น<b>มนุษย์หมาป่า</b> 🐺'
+            : escapeHTML(view.checkedName)+' เป็น<b>ชาวบ้าน</b>')+
+        '</div>'+
         '<div class="spacer-md"></div>'+
-        '<button class="btn btn-primary confirm-btn" data-action="confirm-doctor" disabled>ยืนยันการปกป้อง</button>';
+        '<button class="btn btn-ghost" data-action="seer-ack">เรียบร้อย</button>';
+    } else if (view.nightSubview === "submitted"){
+      body =
+        '<div class="center-stage">'+
+          '<div class="big-emoji" style="font-size:48px;">✓</div>'+
+          '<div class="stage-title" style="font-size:20px;">คุณเลือก '+escapeHTML(view.chosenName)+' แล้ว</div>'+
+          '<div class="stage-sub">การกระทำของคุณถูกส่งเข้าสู่เกมแล้ว</div>'+
+          turnBadgeHTML("waiting","รอผู้เล่นคนอื่น...")+
+        '</div>';
     }
-    showScreen('screen-night-action');
+
+    return header + body;
   }
 
-  function buildSelectGrid(list, groupKey){
-    return '<div class="select-grid" data-group="'+groupKey+'">' +
+  function buildSelectGrid(list){
+    return '<div class="select-grid">' +
       list.map(function(p){
-        return '<div class="select-card" data-action="select-target" data-name="'+escapeHTML(p.name)+'">'+
+        return '<div class="select-card" data-action="select-target" data-target="'+escapeHTML(p.id)+'">'+
           avatarHTML(p, 44) +
           '<span class="sc-name">'+escapeHTML(p.name)+'</span>'+
         '</div>';
@@ -946,313 +1130,263 @@
     '</div>';
   }
 
-  function handleSelectTarget(name, el){
-    pendingSelection = name;
-    var grid = el.closest('.select-grid');
-    var cards = grid.querySelectorAll('.select-card');
-    for (var i=0;i<cards.length;i++){ cards[i].classList.remove('selected'); }
-    el.classList.add('selected');
-    var scopeEl = el.closest('.screen');
-    var btn = scopeEl ? scopeEl.querySelector('.confirm-btn') : null;
-    if (btn) btn.disabled = false;
-  }
-
-  function confirmWolf(){
-    if (!pendingSelection) return;
-    state.wolfTargetName = pendingSelection;
-    state.nightStep++;
-    renderNightStep();
-  }
-  function confirmSeer(){
-    if (!pendingSelection) return;
-    state.seerTargetName = pendingSelection;
-    state.seerRevealed = true;
-    renderNightStep();
-  }
-  function seerNext(){
-    state.nightStep++;
-    renderNightStep();
-  }
-  function confirmDoctor(){
-    if (!pendingSelection) return;
-    state.doctorProtectName = pendingSelection;
-    state.nightStep++;
-    renderNightStep();
-  }
-
-  function resolveNight(){
-    if (state.wolfTargetName && state.wolfTargetName === state.doctorProtectName){
-      state.lastDeathName = null;
-    } else if (state.wolfTargetName){
-      state.lastDeathName = state.wolfTargetName;
-      var victim = byName(state.wolfTargetName);
-      if (victim) victim.alive = false;
-    } else {
-      state.lastDeathName = null;
-    }
-    renderMorning();
-  }
-
-  /* ---------- MORNING ---------- */
-  function renderMorning(){
-    var stage = document.getElementById('morningStage');
-    if (state.lastDeathName){
-      var dead = byName(state.lastDeathName);
-      var role = ROLES[dead.role];
-      stage.innerHTML =
-        '<div class="big-emoji">☀️</div>'+
-        '<div class="stage-title">เช้าวันที่ '+state.night+'</div>'+
-        '<div class="stage-sub">คืนที่ผ่านมา มีเสียงกรีดร้องดังขึ้นกลางหมู่บ้าน...</div>'+
-        '<div class="result-banner banner-warn" style="margin-top:22px;">'+
-          avatarHTML(dead, 34)+
-          '<div style="margin-top:10px;"><b>'+escapeHTML(dead.name)+'</b> ถูกมนุษย์หมาป่าทำร้ายจนเสียชีวิต</div>'+
-          '<div style="margin-top:4px; font-size:12.5px; color:var(--text-dim);">บทบาทคือ '+role.icon+' '+role.th+'</div>'+
+  function renderDayScreen(view){
+    var header = phaseHeaderHTML("กลางวัน", "☀️");
+    var deaths = gameState.lastNightResult ? gameState.lastNightResult.deaths : [];
+    var body;
+    if (deaths.length > 0){
+      body = deaths.map(function(d){
+        var role = ROLES[d.role];
+        return '<div class="result-banner banner-warn">'+
+          '💀 <b>'+escapeHTML(d.name)+'</b> ถูกกำจัด'+
+          '<div style="margin-top:6px; font-size:12.5px; color:var(--text-dim);">บทบาทของ '+escapeHTML(d.name)+' คือ '+role.icon+' '+role.th+'</div>'+
         '</div>';
+      }).join("");
     } else {
-      stage.innerHTML =
-        '<div class="big-emoji">☀️</div>'+
-        '<div class="stage-title">เช้าวันที่ '+state.night+'</div>'+
-        '<div class="stage-sub">แสงแดดสาดส่องหมู่บ้าน ทุกคนตื่นขึ้นอย่างปลอดภัย</div>'+
-        '<div class="result-banner banner-safe" style="margin-top:22px;">ไม่มีใครเสียชีวิตในคืนนี้ หมอช่วยชีวิตไว้ได้ทัน 💉</div>';
+      body = '<div class="result-banner banner-safe">ไม่มีใครเสียชีวิตในคืนนี้ หมอช่วยชีวิตไว้ได้ทัน</div>';
     }
-    showScreen('screen-morning');
+    return header +
+      '<div class="center-stage" style="flex:0 0 auto; padding:10px 0;">'+
+        '<div class="big-emoji" style="font-size:52px;">☀️</div>'+
+        '<div class="stage-title" style="font-size:22px;">เช้าวันใหม่</div>'+
+        '<div class="stage-sub">ทุกคนลืมตาได้ เมื่อคืนนี้เกิดอะไรขึ้น...</div>'+
+      '</div>'+
+      body+
+      '<div class="grow"></div>'+
+      '<button class="btn btn-primary" data-action="day-continue">เข้าสู่การพูดคุย</button>';
   }
 
-  function morningContinue(){
-    if (checkWinner()){
-      renderGameOver();
-    } else {
-      startDiscussion();
-    }
-  }
-
-  /* ---------- DISCUSSION ---------- */
-  function startDiscussion(){
-    var list = alivePlayers().map(function(p){
+  function renderDiscussionScreen(view){
+    var header = phaseHeaderHTML("พูดคุย", "☀️");
+    var mins = Math.floor(gameState.discussionSecondsLeft / 60);
+    var secs = gameState.discussionSecondsLeft % 60;
+    var timeStr = (mins<10?"0":"")+mins+":"+(secs<10?"0":"")+secs;
+    var alive = getAlivePlayers();
+    var chips = alive.map(function(p){
       return '<div class="p-chip">'+avatarHTML(p,24)+escapeHTML(p.name)+'</div>';
     }).join("");
-    document.getElementById('discussionAliveList').innerHTML = list;
 
-    var seconds = 30;
-    var numEl = document.getElementById('timerNum');
-    numEl.textContent = seconds;
-    if (state.timerHandle) clearInterval(state.timerHandle);
-    state.timerHandle = setInterval(function(){
-      seconds--;
-      if (seconds <= 0){
-        clearInterval(state.timerHandle);
-        state.timerHandle = null;
-        numEl.textContent = 0;
-        startVoting();
-        return;
-      }
-      numEl.textContent = seconds;
-    }, 1000);
-
-    showScreen('screen-discussion');
-  }
-
-  function goVotingManual(){
-    if (state.timerHandle){ clearInterval(state.timerHandle); state.timerHandle = null; }
-    startVoting();
-  }
-
-  /* ---------- VOTING ---------- */
-  function startVoting(){
-    state.voteOrder = alivePlayers().map(function(p){ return p.name; });
-    state.voteVoterIndex = 0;
-    state.votes = {};
-    state.voteOrder.forEach(function(n){ state.votes[n] = 0; });
-    renderVotingStep();
-  }
-
-  function renderVotingStep(){
-    if (state.voteVoterIndex >= state.voteOrder.length){
-      resolveVote();
-      return;
-    }
-    pendingSelection = null;
-    var voterName = state.voteOrder[state.voteVoterIndex];
-    var voter = byName(voterName);
-    var options = alivePlayers().filter(function(p){ return p.name !== voterName; });
-    var body = document.getElementById('votingBody');
-    body.innerHTML =
-      '<div class="center-stage" style="flex:0 0 auto; padding:6px 0 4px;">'+
-        avatarHTML(voter, 64).replace('avatar"','avatar" style="font-size:24px;background:'+voter.color+';"')+
-        '<div class="stage-title" style="font-size:19px; margin-top:12px;">ส่งมือถือให้ '+escapeHTML(voter.name)+'</div>'+
-        '<div class="stage-sub">โหวตผู้เล่นที่คุณสงสัยว่าเป็นมนุษย์หมาป่า</div>'+
-        '<div class="reveal-progress" style="margin-top:6px;">โหวตแล้ว '+state.voteVoterIndex+' / '+state.voteOrder.length+'</div>'+
-      '</div>'+
-      buildSelectGrid(options, 'vote') +
-      '<div class="spacer-md"></div>'+
-      '<button class="btn btn-primary confirm-btn" data-action="confirm-vote" disabled>ยืนยันโหวต</button>';
-    showScreen('screen-voting');
-  }
-
-  function confirmVote(){
-    if (!pendingSelection) return;
-    state.votes[pendingSelection] = (state.votes[pendingSelection] || 0) + 1;
-    state.voteVoterIndex++;
-    renderVotingStep();
-  }
-
-  function resolveVote(){
-    var maxVotes = -1;
-    var leaders = [];
-    state.voteOrder.forEach(function(name){
-      var v = state.votes[name] || 0;
-      if (v > maxVotes){ maxVotes = v; leaders = [name]; }
-      else if (v === maxVotes){ leaders.push(name); }
-    });
-    if (maxVotes <= 0 || leaders.length > 1){
-      state.eliminatedName = null;
-      state.eliminatedTie = true;
+    var continueControl;
+    if (view.isHost){
+      continueControl = '<button class="btn btn-primary" data-action="host-start-voting">เข้าสู่การโหวต</button>';
     } else {
-      state.eliminatedName = leaders[0];
-      state.eliminatedTie = false;
-      var p = byName(leaders[0]);
-      if (p) p.alive = false;
+      continueControl = '<div class="result-banner banner-info" style="margin-top:0;">รอโฮสต์เริ่มโหวต หรือรอหมดเวลา</div>';
     }
-    renderVoteResult();
+
+    return header +
+      '<div class="title-lg" style="margin-top:6px;">ใครคือมนุษย์หมาป่า?</div>'+
+      '<div class="center-stage" style="flex:0 0 auto; padding:14px 0 6px;">'+
+        '<div class="timer-ring-wrap"><div><div class="timer-num">'+timeStr+'</div><div class="timer-label">วางโทรศัพท์ลง แล้วคุยกับเพื่อนของคุณ</div></div></div>'+
+      '</div>'+
+      '<div class="chip-row">'+chips+'</div>'+
+      '<div class="grow"></div>'+
+      continueControl;
   }
 
-  function renderVoteResult(){
-    var sorted = state.voteOrder.slice().sort(function(a,b){
-      return (state.votes[b]||0) - (state.votes[a]||0);
+  function renderVotingScreen(view){
+    var header = phaseHeaderHTML("โหวต", "🗳️");
+    var body;
+    if (view.votingSubview === "dead"){
+      body =
+        '<div class="center-stage">'+
+          '<div class="big-emoji" style="font-size:48px;">💀</div>'+
+          '<div class="stage-title" style="font-size:20px;">คุณเสียชีวิตแล้ว</div>'+
+          '<div class="stage-sub">คุณไม่สามารถโหวตได้ในรอบนี้</div>'+
+        '</div>';
+    } else if (view.votingSubview === "submitted"){
+      body =
+        '<div class="center-stage">'+
+          '<div class="big-emoji" style="font-size:48px;">✓</div>'+
+          '<div class="stage-title" style="font-size:20px;">ส่งคะแนนแล้ว</div>'+
+          '<div class="stage-sub">รอผู้เล่นคนอื่น...</div>'+
+        '</div>';
+    } else {
+      body =
+        '<div class="center-stage" style="flex:0 0 auto; padding:8px 0 4px;">'+
+          '<div class="big-emoji" style="font-size:48px;">🗳️</div>'+
+          '<div class="stage-title" style="font-size:20px;">ใครคือมนุษย์หมาป่า?</div>'+
+          turnBadgeHTML("your-turn","ถึงตาของคุณ")+
+        '</div>'+
+        buildSelectGrid(view.options)+
+        '<div class="spacer-md"></div>'+
+        '<button class="btn btn-primary confirm-btn" data-action="vote-confirm" disabled>ยืนยันการโหวต</button>';
+    }
+    return header + body;
+  }
+
+  function renderVoteResultScreen(view){
+    var header = phaseHeaderHTML("ผลการโหวต", "🗳️");
+    var counts = gameState.lastVoteCounts || {};
+    var sorted = gameState.players.slice().sort(function(a,b){
+      return (counts[b.id]||0) - (counts[a.id]||0);
     });
-    var maxV = Math.max.apply(null, sorted.map(function(n){ return state.votes[n]||0; }).concat([1]));
-    var bars = sorted.map(function(name){
-      var v = state.votes[name] || 0;
-      var isElim = state.eliminatedName === name;
-      var pct = Math.round((v / maxV) * 100);
-      return '<div class="vote-bar-row">'+
-        '<div class="vbr-top"><span>'+escapeHTML(name)+(isElim?' 🗳️':'')+'</span><span>'+v+' โหวต</span></div>'+
-        '<div class="vote-bar-track"><div class="vote-bar-fill'+(isElim?' eliminated':'')+'" style="width:'+pct+'%;"></div></div>'+
-      '</div>';
-    }).join("");
+    var maxV = Math.max.apply(null, sorted.map(function(p){ return counts[p.id]||0; }).concat([1]));
+    var bars = sorted.filter(function(p){ return (counts[p.id]||0) > 0 || p.alive || gameState.eliminatedToday && gameState.eliminatedToday.id===p.id; })
+      .map(function(p){
+        var v = counts[p.id] || 0;
+        var isElim = gameState.eliminatedToday && gameState.eliminatedToday.id === p.id;
+        var pct = Math.round((v / maxV) * 100);
+        return '<div class="vote-bar-row">'+
+          '<div class="vbr-top"><span>'+escapeHTML(p.name)+(isElim?' 🗳️':'')+'</span><span>'+v+' คะแนน</span></div>'+
+          '<div class="vote-bar-track"><div class="vote-bar-fill'+(isElim?" eliminated":"")+'" style="width:'+pct+'%;"></div></div>'+
+        '</div>';
+      }).join("");
 
     var banner;
-    if (state.eliminatedTie){
-      banner = '<div class="result-banner banner-info">ผลโหวตเสมอกัน วันนี้ไม่มีใครถูกคัดออก</div>';
+    if (!gameState.eliminatedToday){
+      banner = '<div class="result-banner banner-info">ผลโหวตเสมอกัน วันนี้ไม่มีใครถูกกำจัด</div>';
     } else {
-      var elim = byName(state.eliminatedName);
-      var role = ROLES[elim.role];
+      var role = ROLES[gameState.eliminatedToday.role];
       banner = '<div class="result-banner banner-warn">'+
-          avatarHTML(elim, 34)+
-          '<div style="margin-top:10px;"><b>'+escapeHTML(elim.name)+'</b> ถูกโหวตออกจากหมู่บ้าน</div>'+
-          '<div style="margin-top:4px; font-size:12.5px; color:var(--text-dim);">บทบาทคือ '+role.icon+' '+role.th+'</div>'+
-        '</div>';
+        '<b>'+escapeHTML(gameState.eliminatedToday.name)+'</b> ถูกกำจัด'+
+        '<div style="margin-top:6px; font-size:12.5px; color:var(--text-dim);">บทบาทของ '+escapeHTML(gameState.eliminatedToday.name)+' คือ '+role.icon+' '+role.th+'</div>'+
+      '</div>';
     }
 
-    document.getElementById('voteResultBody').innerHTML = bars + banner;
-    showScreen('screen-vote-result');
+    return header +
+      '<div class="title-lg" style="margin-top:6px;">ผลการโหวต</div>'+
+      bars + banner +
+      '<div class="grow"></div>'+
+      '<button class="btn btn-primary" data-action="voteresult-continue">ตรวจสอบสถานการณ์</button>';
   }
 
-  function voteResultContinue(){
-    if (checkWinner()){
-      renderGameOver();
-    } else {
-      state.night++;
-      startNightIntro();
-    }
-  }
-
-  /* ---------- WIN CHECK ---------- */
-  function checkWinner(){
-    var wolves = alivePlayers().filter(function(p){ return p.role === 'werewolf'; }).length;
-    var villageSide = alivePlayers().filter(function(p){ return p.role !== 'werewolf'; }).length;
-    if (wolves === 0){ state.winner = 'village'; return true; }
-    if (wolves >= villageSide){ state.winner = 'werewolf'; return true; }
-    state.winner = null;
-    return false;
-  }
-
-  /* ---------- GAME OVER ---------- */
-  function renderGameOver(){
-    var isVillage = state.winner === 'village';
-    var bannerEl = document.getElementById('gameoverBanner');
-    bannerEl.innerHTML =
-      '<div class="win-banner '+(isVillage?'win-village':'win-werewolf')+'">'+
-        '<div class="wb-icon">'+(isVillage ? '🛡️' : '🐺')+'</div>'+
-        '<div class="wb-title">'+(isVillage ? 'ทีมชาวบ้านชนะ!' : 'ทีมมนุษย์หมาป่าชนะ!')+'</div>'+
+  function renderVictoryScreen(view){
+    var isVillage = gameState.winner === "village";
+    var banner =
+      '<div class="win-banner '+(isVillage?"win-village":"win-werewolf")+'">'+
+        '<div class="wb-icon">'+(isVillage?"🛡️":"🐺")+'</div>'+
+        '<div class="wb-title">'+(isVillage?"ทีมชาวบ้านชนะ!":"ทีมมนุษย์หมาป่าชนะ!")+'</div>'+
         '<div class="wb-sub">'+(isVillage
-          ? 'ชาวบ้านร่วมมือกันกำจัดมนุษย์หมาป่าจนหมดสิ้น หมู่บ้านปลอดภัยแล้ว'
-          : 'มนุษย์หมาป่าครองเสียงข้างมากในหมู่บ้าน ไม่มีใครหยุดพวกมันได้ทัน')+
+          ? "ชาวบ้านร่วมมือกันกำจัดมนุษย์หมาป่าจนหมดสิ้น หมู่บ้านปลอดภัยแล้ว"
+          : "มนุษย์หมาป่าครองเสียงข้างมากในหมู่บ้าน ไม่มีใครหยุดพวกมันได้ทัน")+
         '</div>'+
       '</div>';
-
-    var rosterHTML = state.players.map(function(p){
+    var roster = gameState.players.map(function(p){
       var role = ROLES[p.role];
-      return '<div class="roster-row'+(p.alive?'':' dead')+'">'+
+      return '<div class="roster-row'+(p.alive?"":" dead")+'">'+
         avatarHTML(p)+
         '<div><div class="p-name" style="font-weight:500;">'+escapeHTML(p.name)+'</div>'+
         '<div class="roster-role">'+role.icon+' '+role.th+'</div></div>'+
-        '<span class="roster-badge'+(p.alive?'':' dead')+'">'+(p.alive?'รอดชีวิต':'เสียชีวิต')+'</span>'+
+        '<span class="roster-badge'+(p.alive?"":" dead")+'">'+(p.alive?"รอดชีวิต":"เสียชีวิต")+'</span>'+
       '</div>';
     }).join("");
-    document.getElementById('rosterList').innerHTML = rosterHTML;
-
-    showScreen('screen-gameover');
+    return banner +
+      '<div class="subtitle" style="margin-top:14px;">บทบาททั้งหมด</div>'+
+      roster +
+      '<div class="spacer-md"></div>'+
+      '<button class="btn btn-primary" data-action="reset-game">รีเซ็ตเกม</button>';
   }
 
-  /* ---------- RESET ---------- */
-  function resetGame(){
-    if (state && state.timerHandle) clearInterval(state.timerHandle);
-    state = freshState();
-    renderSetupList();
-    showScreen('screen-home');
+  function renderApp(){
+    var view = getPlayerView(currentViewPlayerId);
+    var html = "";
+    switch (view.phase){
+      case "lobby": html = renderLobbyScreen(view); break;
+      case "role_reveal": html = renderRoleRevealScreen(view); break;
+      case "night": html = renderNightScreen(view); break;
+      case "day": html = renderDayScreen(view); break;
+      case "discussion": html = renderDiscussionScreen(view); break;
+      case "voting": html = renderVotingScreen(view); break;
+      case "vote_result": html = renderVoteResultScreen(view); break;
+      case "victory": html = renderVictoryScreen(view); break;
+    }
+    var root = document.getElementById("appRoot");
+    root.innerHTML = html;
+    pendingSelection = null;
   }
 
-  /* ---------- ACTION DISPATCH ---------- */
-  function handleAction(action, name, el){
-    switch(action){
-      case 'go-setup':
-        renderSetupList();
-        showScreen('screen-setup');
-        break;
-      case 'go-lobby':
-        renderLobbyList();
-        showScreen('screen-lobby');
-        break;
-      case 'go-reveal':
-        state.revealIndex = 0;
-        state.revealFlipped = false;
-        renderReveal();
-        showScreen('screen-reveal');
-        break;
-      case 'reveal-tap': revealTap(); break;
-      case 'reveal-next': revealNext(); break;
-      case 'start-night': startNightActions(); break;
-      case 'select-target': handleSelectTarget(name, el); break;
-      case 'confirm-wolf': confirmWolf(); break;
-      case 'confirm-seer': confirmSeer(); break;
-      case 'seer-next': seerNext(); break;
-      case 'confirm-doctor': confirmDoctor(); break;
-      case 'morning-continue': morningContinue(); break;
-      case 'go-voting': goVotingManual(); break;
-      case 'confirm-vote': confirmVote(); break;
-      case 'vote-result-continue': voteResultContinue(); break;
-      case 'play-again': resetGame(); break;
+  function renderDevToolbar(){
+    var current = getPlayerById(currentViewPlayerId);
+    document.getElementById("dtCurrentName").textContent = current.name;
+    var html = gameState.players.map(function(p){
+      var active = p.id === currentViewPlayerId ? " active" : "";
+      var dead = !p.alive ? " dt-dead" : "";
+      var connIssue = p.connectionStatus !== "connected" ? " issue" : "";
+      return '<div class="dt-player-btn'+active+dead+'" data-action="dt-select-player" data-target="'+escapeHTML(p.id)+'">'+
+        '<span class="dt-conn-dot'+connIssue+'"></span>'+escapeHTML(p.name)+
+      '</div>';
+    }).join("");
+    document.getElementById("dtPlayers").innerHTML = html;
+  }
+
+  function render(){
+    document.getElementById("screen-home").classList.toggle("active", !appStarted);
+    document.getElementById("appRoot").classList.toggle("active", appStarted);
+    document.getElementById("devToolbar").style.display = appStarted ? "" : "none";
+    if (appStarted){
+      renderApp();
+      renderDevToolbar();
     }
   }
 
-  document.addEventListener('click', function(e){
-    var t = e.target.closest('[data-action]');
+  /* =========================================================
+     ACTION DISPATCH
+  ========================================================= */
+  function handleSelectTarget(targetId, el){
+    pendingSelection = targetId;
+    var grid = el.closest(".select-grid");
+    var cards = grid.querySelectorAll(".select-card");
+    for (var i=0;i<cards.length;i++){ cards[i].classList.remove("selected"); }
+    el.classList.add("selected");
+    var btn = document.querySelector(".confirm-btn");
+    if (btn) btn.disabled = false;
+  }
+
+  function handleAction(action, target, el){
+    switch (action){
+      case "start-from-home":
+        appStarted = true;
+        render();
+        break;
+      case "host-start-game": hostStartGame(); break;
+      case "ack-role-reveal": acknowledgeRoleReveal(currentViewPlayerId); break;
+      case "select-target": handleSelectTarget(target, el); break;
+      case "night-confirm":
+        if (pendingSelection){ performNightAction(currentViewPlayerId, pendingSelection); maybeProcessNight(); render(); }
+        break;
+      case "seer-ack": acknowledgeSeerResult(); break;
+      case "day-continue": nextPhase(); break;
+      case "host-start-voting": hostStartVoting(); break;
+      case "vote-confirm":
+        if (pendingSelection){ submitVote(currentViewPlayerId, pendingSelection); }
+        break;
+      case "voteresult-continue": nextPhase(); break;
+      case "reset-game": resetGame(); break;
+      case "dt-toggle":
+        document.getElementById("devToolbar").classList.toggle("open");
+        break;
+      case "dt-select-player":
+        currentViewPlayerId = target;
+        document.getElementById("devToolbar").classList.remove("open");
+        render();
+        break;
+      case "dt-toggle-conn":
+        var p = getPlayerById(currentViewPlayerId);
+        p.connectionStatus = p.connectionStatus === "connected" ? "issue" : "connected";
+        renderDevToolbar();
+        if (gameState.phase === "lobby") renderApp();
+        break;
+    }
+  }
+
+  document.addEventListener("click", function(e){
+    var t = e.target.closest("[data-action]");
     if (!t) return;
-    handleAction(t.getAttribute('data-action'), t.getAttribute('data-name'), t);
+    handleAction(t.getAttribute("data-action"), t.getAttribute("data-target"), t);
   });
 
   function tickClock(){
     var d = new Date();
-    var h = String(d.getHours()).padStart(2,'0');
-    var m = String(d.getMinutes()).padStart(2,'0');
-    var el = document.getElementById('clockText');
-    if (el) el.textContent = h+':'+m;
+    var h = String(d.getHours()).padStart(2,"0");
+    var m = String(d.getMinutes()).padStart(2,"0");
+    var el = document.getElementById("clockText");
+    if (el) el.textContent = h+":"+m;
   }
   tickClock();
   setInterval(tickClock, 15000);
 
-  resetGame();
+  gameState = createInitialGameState();
+  render();
 })();
 </script>
 </body>
