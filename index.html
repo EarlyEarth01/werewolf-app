@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+<title>หมู่บ้านหมาป่า - Werewolf Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#0a0715;
+    --bg-panel:#151129;
+    --bg-panel-2:#1b1636;
+    --card:rgba(255,255,255,0.055);
+    --card-border:rgba(255,255,255,0.09);
+    --card-border-strong:rgba(212,175,55,0.55);
+    --text-main:#f2eefb;
+    --text-dim:#9c93bd;
+    --text-faint:#6c6390;
+    --gold:#e8c766;
+    --gold-2:#f4dd94;
+    --purple:#8b5cf6;
+    --purple-deep:#5b3fd6;
+    --blood:#e0524a;
+    --blood-deep:#a5342c;
+    --green:#4caf7d;
+    --radius-lg:22px;
+    --radius-md:16px;
+    --radius-sm:10px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    min-height:100%;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(139,92,246,0.18), transparent 40%),
+      radial-gradient(circle at 85% 92%, rgba(224,82,74,0.12), transparent 45%),
+      #050310;
+    font-family:'Kanit', 'Noto Sans Thai', 'Segoe UI', sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px 12px;
+    color:var(--text-main);
+    position:relative;
+    overflow-x:hidden;
+  }
+  /* starfield behind phone on desktop */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 10% 20%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 80% 15%, #fff, transparent),
+      radial-gradient(1px 1px at 30% 70%, #fff, transparent),
+      radial-gradient(1px 1px at 60% 40%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 90% 80%, #fff, transparent),
+      radial-gradient(1px 1px at 45% 90%, #fff, transparent),
+      radial-gradient(1px 1px at 20% 50%, #fff, transparent);
+    opacity:0.35;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .phone{
+    position:relative;
+    z-index:1;
+    width:390px;
+    height:844px;
+    max-height:calc(100vh - 32px);
+    background:linear-gradient(180deg,var(--bg-panel) 0%, var(--bg-deep) 100%);
+    border-radius:44px;
+    border:1px solid rgba(255,255,255,0.08);
+    box-shadow:
+      0 0 0 8px #0d0a17,
+      0 0 0 9px rgba(255,255,255,0.06),
+      0 30px 70px rgba(0,0,0,0.65),
+      0 0 90px rgba(139,92,246,0.12);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+  }
+  .notch{
+    position:absolute;
+    top:0; left:50%;
+    transform:translateX(-50%);
+    width:120px; height:26px;
+    background:#0d0a17;
+    border-radius:0 0 16px 16px;
+    z-index:50;
+  }
+  .statusbar{
+    flex:0 0 auto;
+    height:46px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 24px;
+    font-size:13px;
+    font-weight:600;
+    color:var(--text-main);
+    letter-spacing:0.3px;
+    position:relative;
+    z-index:20;
+  }
+  .statusbar .icons{display:flex; gap:5px; align-items:center;}
+  .icon-battery{
+    width:22px; height:11px;
+    border:1.3px solid var(--text-main);
+    border-radius:3px;
+    position:relative;
+    display:inline-block;
+  }
+  .icon-battery::after{
+    content:"";
+    position:absolute; right:-4px; top:3px;
+    width:2px; height:5px;
+    background:var(--text-main);
+    border-radius:0 1px 1px 0;
+  }
+  .icon-battery::before{
+    content:"";
+    position:absolute; top:1.3px; left:1.3px; bottom:1.3px;
+    width:70%;
+    background:var(--text-main);
+    border-radius:1px;
+  }
+
+  .screen-area{
+    flex:1 1 auto;
+    position:relative;
+    overflow:hidden;
+  }
+  .screen{
+    position:absolute;
+    inset:0;
+    display:none;
+    flex-direction:column;
+    overflow-y:auto;
+    padding:8px 22px 28px;
+    animation:screenIn 0.32s ease both;
+  }
+  .screen.active{display:flex;}
+  @keyframes screenIn{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .home-indicator{
+    flex:0 0 auto;
+    display:flex;
+    justify-content:center;
+    padding:8px 0 6px;
+  }
+  .home-indicator span{
+    width:134px; height:5px;
+    background:rgba(255,255,255,0.35);
+    border-radius:3px;
+  }
+
+  /* Typography helpers */
+  h1,h2,h3,p{margin:0;}
+  .eyebrow{
+    font-size:12.5px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:600;
+  }
+  .title-xl{
+    font-size:30px;
+    font-weight:700;
+    line-height:1.25;
+    margin-top:6px;
+  }
+  .title-lg{
+    font-size:23px;
+    font-weight:600;
+    line-height:1.3;
+  }
+  .subtitle{
+    color:var(--text-dim);
+    font-size:14.5px;
+    line-height:1.6;
+    margin-top:8px;
+  }
+  .spacer-sm{height:14px;}
+  .spacer-md{height:24px;}
+  .spacer-lg{height:40px;}
+  .grow{flex:1 1 auto;}
+
+  /* Buttons */
+  .btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    width:100%;
+    padding:16px 18px;
+    border-radius:16px;
+    font-family:inherit;
+    font-size:15.5px;
+    font-weight:600;
+    border:none;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+    -webkit-user-select:none; user-select:none;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{
+    background:linear-gradient(135deg, var(--gold-2), var(--gold) 60%, #c9a13d);
+    color:#231a05;
+    box-shadow:0 10px 24px rgba(232,199,102,0.28), 0 2px 0 rgba(0,0,0,0.15) inset;
+  }
+  .btn-ghost{
+    background:var(--card);
+    color:var(--text-main);
+    border:1px solid var(--card-border);
+  }
+  .btn-danger{
+    background:linear-gradient(135deg,#f0716a, var(--blood) 60%, var(--blood-deep));
+    color:#2a0806;
+    box-shadow:0 10px 24px rgba(224,82,74,0.28);
+  }
+  .btn[disabled]{
+    opacity:0.35;
+    pointer-events:none;
+  }
+  .btn-small{
+    padding:10px 14px;
+    font-size:13.5px;
+    border-radius:12px;
+    width:auto;
+  }
+
+  /* Cards */
+  .card{
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:var(--radius-lg);
+    padding:18px;
+    backdrop-filter:blur(10px);
+  }
+  .glow-gold{border-color:var(--card-border-strong); box-shadow:0 0 0 1px rgba(232,199,102,0.08), 0 12px 30px rgba(232,199,102,0.06);}
+
+  /* Home screen */
+  .home-logo{
+    display:flex; flex-direction:column; align-items:center;
+    text-align:center;
+    margin-top:26px;
+  }
+  .moon-badge{
+    width:112px; height:112px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #3a2f66, #17112e 70%);
+    display:flex; align-items:center; justify-content:center;
+    font-size:52px;
+    box-shadow:0 0 0 1px rgba(232,199,102,0.25), 0 0 60px rgba(139,92,246,0.35);
+    animation:floatY 4.5s ease-in-out infinite;
+  }
+  @keyframes floatY{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+  }
+  .brand-title{
+    font-size:34px;
+    font-weight:800;
+    letter-spacing:3px;
+    margin-top:22px;
+    background:linear-gradient(135deg, var(--gold-2), var(--gold));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .brand-sub{
+    color:var(--text-dim);
+    font-size:14px;
+    margin-top:6px;
+    letter-spacing:0.5px;
+  }
+  .tagline-card{
+    margin-top:34px;
+    text-align:center;
+    padding:20px;
+  }
+  .tagline-card p{
+    font-size:15px;
+    line-height:1.7;
+    color:var(--text-main);
+  }
+  .tagline-card b{color:var(--gold);}
+
+  .feature-row{
+    display:flex;
+    gap:10px;
+    margin-top:16px;
+  }
+  .feature-chip{
+    flex:1;
+    text-align:center;
+    padding:12px 6px;
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:14px;
+    font-size:11.5px;
+    color:var(--text-dim);
+  }
+  .feature-chip .fc-icon{font-size:20px; display:block; margin-bottom:4px;}
+
+  /* role count summary */
+  .role-summary{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:16px;
+  }
+  .role-sum-item{
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:14px;
+    padding:12px 14px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .role-sum-item .ri-icon{font-size:22px;}
+  .role-sum-item .ri-num{font-size:18px; font-weight:700; color:var(--text-main);}
+  .role-sum-item .ri-label{font-size:11.5px; color:var(--text-dim);}
+
+  /* player chip list */
+  .player-list{
+    display:flex; flex-direction:column; gap:10px;
+    margin-top:14px;
+  }
+  .player-row{
+    display:flex; align-items:center; gap:12px;
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:14px;
+    padding:11px 14px;
+    opacity:0;
+    animation:rowIn .45s ease forwards;
+  }
+  @keyframes rowIn{
+    from{opacity:0; transform:translateX(-10px);}
+    to{opacity:1; transform:translateX(0);}
+  }
+  .avatar{
+    width:40px; height:40px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:15px;
+    color:#1c1530;
+    flex:0 0 auto;
+  }
+  .p-name{font-size:14.5px; font-weight:500; flex:1;}
+  .p-status{font-size:11.5px; color:var(--green); display:flex; align-items:center; gap:5px;}
+  .p-status.pending{color:var(--text-faint);}
+  .dot{width:6px; height:6px; border-radius:50%; background:currentColor;}
+
+  /* lobby */
+  .room-code{
+    text-align:center;
+    margin-top:10px;
+  }
+  .room-code .code{
+    display:inline-block;
+    margin-top:8px;
+    padding:8px 20px;
+    letter-spacing:6px;
+    font-size:20px;
+    font-weight:700;
+    color:var(--gold);
+    border:1px dashed rgba(232,199,102,0.5);
+    border-radius:12px;
+  }
+
+  /* reveal card (pass device) */
+  .reveal-stage{
+    flex:1;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    text-align:center;
+  }
+  .reveal-progress{
+    font-size:12.5px; color:var(--text-faint); letter-spacing:1px;
+  }
+  .pass-card{
+    width:100%;
+    margin-top:22px;
+    padding:34px 22px;
+    border-radius:26px;
+    background:linear-gradient(160deg, var(--bg-panel-2), #100c22);
+    border:1px solid var(--card-border);
+    display:flex; flex-direction:column; align-items:center;
+    animation:cardPop .4s ease both;
+  }
+  @keyframes cardPop{
+    from{opacity:0; transform:scale(0.92);}
+    to{opacity:1; transform:scale(1);}
+  }
+  .pass-avatar{
+    width:84px; height:84px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:30px; font-weight:700;
+    color:#1c1530;
+    margin-bottom:16px;
+    box-shadow:0 0 0 5px rgba(255,255,255,0.05);
+  }
+  .pass-name{font-size:21px; font-weight:600;}
+  .pass-hint{font-size:13px; color:var(--text-dim); margin-top:6px; line-height:1.6;}
+
+  .role-reveal-card{
+    width:100%; margin-top:22px; padding:30px 22px;
+    border-radius:26px;
+    text-align:center;
+    animation:flipIn .45s ease both;
+  }
+  @keyframes flipIn{
+    from{opacity:0; transform:rotateY(-8deg) scale(0.94);}
+    to{opacity:1; transform:rotateY(0) scale(1);}
+  }
+  .role-reveal-card .ric-icon{font-size:56px;}
+  .role-reveal-card .ric-role{font-size:24px; font-weight:700; margin-top:10px;}
+  .role-reveal-card .ric-team{
+    display:inline-block; margin-top:10px;
+    font-size:11.5px; padding:5px 12px; border-radius:20px;
+    letter-spacing:0.5px;
+  }
+  .team-werewolf{background:rgba(224,82,74,0.18); color:#f0908a; border:1px solid rgba(224,82,74,0.4);}
+  .team-village{background:rgba(76,175,125,0.16); color:#7fd9a8; border:1px solid rgba(76,175,125,0.4);}
+  .role-reveal-card .ric-desc{margin-top:16px; font-size:13.5px; color:var(--text-dim); line-height:1.7;}
+
+  /* night intro / morning */
+  .center-stage{
+    flex:1;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    text-align:center;
+  }
+  .big-emoji{font-size:64px; animation:floatY 3.5s ease-in-out infinite;}
+  .stage-title{font-size:25px; font-weight:700; margin-top:18px;}
+  .stage-sub{font-size:14px; color:var(--text-dim); margin-top:10px; line-height:1.7; max-width:280px;}
+
+  /* selection grid */
+  .select-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:18px;
+  }
+  .select-card{
+    background:var(--card);
+    border:1.5px solid var(--card-border);
+    border-radius:16px;
+    padding:14px 10px;
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    cursor:pointer;
+    transition:border-color .15s ease, background .15s ease, transform .1s ease;
+  }
+  .select-card:active{transform:scale(0.96);}
+  .select-card.selected{
+    border-color:var(--gold);
+    background:rgba(232,199,102,0.1);
+  }
+  .select-card .sc-name{font-size:13.5px; font-weight:500;}
+  .select-card .sc-tag{font-size:10.5px; color:var(--text-faint);}
+
+  .result-banner{
+    margin-top:18px; padding:16px; border-radius:16px;
+    text-align:center; font-size:14.5px; line-height:1.7;
+  }
+  .banner-safe{background:rgba(76,175,125,0.14); border:1px solid rgba(76,175,125,0.4); color:#a7e9c4;}
+  .banner-warn{background:rgba(224,82,74,0.14); border:1px solid rgba(224,82,74,0.4); color:#f3b3ae;}
+  .banner-info{background:rgba(139,92,246,0.14); border:1px solid rgba(139,92,246,0.4); color:#d7c8fb;}
+
+  /* discussion timer */
+  .timer-ring-wrap{
+    display:flex; align-items:center; justify-content:center;
+    margin-top:8px;
+  }
+  .timer-num{font-size:44px; font-weight:700; color:var(--gold);}
+  .timer-label{font-size:12.5px; color:var(--text-dim); margin-top:4px;}
+
+  .chip-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; justify-content:center;}
+  .p-chip{
+    display:flex; align-items:center; gap:6px;
+    background:var(--card); border:1px solid var(--card-border);
+    border-radius:20px; padding:6px 12px 6px 6px;
+    font-size:12.5px;
+  }
+  .p-chip .avatar{width:24px; height:24px; font-size:11px;}
+
+  /* vote result bars */
+  .vote-bar-row{margin-top:12px;}
+  .vote-bar-row .vbr-top{display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;}
+  .vote-bar-track{
+    width:100%; height:10px; border-radius:6px;
+    background:rgba(255,255,255,0.07);
+    overflow:hidden;
+  }
+  .vote-bar-fill{
+    height:100%; border-radius:6px;
+    background:linear-gradient(90deg, var(--purple-deep), var(--purple));
+    transition:width .5s ease;
+  }
+  .vote-bar-fill.eliminated{background:linear-gradient(90deg, var(--blood-deep), var(--blood));}
+
+  /* roster / gameover */
+  .roster-row{
+    display:flex; align-items:center; gap:12px;
+    background:var(--card); border:1px solid var(--card-border);
+    border-radius:14px; padding:11px 14px; margin-top:10px;
+  }
+  .roster-row.dead{opacity:0.5;}
+  .roster-role{font-size:12px; color:var(--text-dim);}
+  .roster-badge{
+    margin-left:auto; font-size:11px; padding:4px 10px; border-radius:20px;
+    background:rgba(76,175,125,0.15); color:#8fe0b3; border:1px solid rgba(76,175,125,0.35);
+  }
+  .roster-badge.dead{background:rgba(224,82,74,0.15); color:#f0928c; border:1px solid rgba(224,82,74,0.35);}
+
+  .win-banner{
+    text-align:center; padding:30px 10px 10px;
+  }
+  .win-banner .wb-icon{font-size:70px;}
+  .win-banner .wb-title{font-size:27px; font-weight:800; margin-top:10px;}
+  .win-banner .wb-sub{font-size:14px; color:var(--text-dim); margin-top:8px; line-height:1.6;}
+  .win-village .wb-title{color:var(--gold-2);}
+  .win-werewolf .wb-title{color:#f38b84;}
+
+  .progress-dots{display:flex; gap:6px; justify-content:center; margin-top:14px;}
+  .progress-dots span{width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.15);}
+  .progress-dots span.done{background:var(--gold);}
+
+  .footer-note{
+    text-align:center; font-size:11px; color:var(--text-faint);
+    margin-top:auto; padding-top:18px;
+  }
+
+  ::-webkit-scrollbar{width:0; height:0;}
+
+  @media (max-width: 430px), (max-height: 900px) and (pointer:coarse){
+    body{padding:0; align-items:stretch; justify-content:stretch;}
+    .phone{
+      width:100vw; height:100vh; max-height:100vh;
+      border-radius:0; border:none; box-shadow:none;
+    }
+    .notch{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="notch"></div>
+  <div class="statusbar">
+    <span id="clockText">21:09</span>
+    <div class="icons">
+      <span>📶</span>
+      <span>📡</span>
+      <span class="icon-battery"></span>
+    </div>
+  </div>
+
+  <div class="screen-area" id="screenArea">
+
+    <!-- HOME -->
+    <section class="screen active" id="screen-home">
+      <div class="home-logo">
+        <div class="moon-badge">🐺</div>
+        <div class="brand-title">WEREWOLF</div>
+        <div class="brand-sub">หมู่บ้านสยองขวัญ</div>
+      </div>
+      <div class="tagline-card card glow-gold">
+        <p>เล่น <b>Werewolf</b> กับเพื่อนได้<br>โดย<b>ไม่ต้องมีคนคุมเกม</b></p>
+      </div>
+      <div class="feature-row">
+        <div class="feature-chip"><span class="fc-icon">🎭</span>แจกบทบาทอัตโนมัติ</div>
+        <div class="feature-chip"><span class="fc-icon">🌙</span>คุมจังหวะกลางคืน</div>
+        <div class="feature-chip"><span class="fc-icon">🗳️</span>โหวตในแอป</div>
+      </div>
+      <div class="grow"></div>
+      <button class="btn btn-primary" data-action="go-setup">เริ่มสร้างเกม</button>
+      <div class="footer-note">Prototype • ผู้เล่นจำลอง 8 คน</div>
+    </section>
+
+    <!-- SETUP -->
+    <section class="screen" id="screen-setup">
+      <div class="eyebrow">ขั้นตอนที่ 1</div>
+      <div class="title-lg">ตั้งค่าผู้เล่นและบทบาท</div>
+      <p class="subtitle">ระบบจะสุ่มแจกบทบาทให้ผู้เล่นแต่ละคนแบบปกปิด เมื่อเข้าห้องรอครบแล้วโฮสต์สามารถเริ่มเกมได้ทันที</p>
+
+      <div class="role-summary">
+        <div class="role-sum-item"><span class="ri-icon">🐺</span><div><div class="ri-num">2</div><div class="ri-label">มนุษย์หมาป่า</div></div></div>
+        <div class="role-sum-item"><span class="ri-icon">🔮</span><div><div class="ri-num">1</div><div class="ri-label">ผู้หยั่งรู้</div></div></div>
+        <div class="role-sum-item"><span class="ri-icon">💉</span><div><div class="ri-num">1</div><div class="ri-label">หมอ</div></div></div>
+        <div class="role-sum-item"><span class="ri-icon">👤</span><div><div class="ri-num">4</div><div class="ri-label">ชาวบ้าน</div></div></div>
+      </div>
+
+      <div class="spacer-sm"></div>
+      <div class="subtitle" style="margin-top:4px;">ผู้เล่นทั้งหมด 8 คน</div>
+      <div class="player-list" id="setupPlayerList"></div>
+
+      <div class="grow"></div>
+      <button class="btn btn-primary" data-action="go-lobby">เข้าห้องรอ</button>
+    </section>
+
+    <!-- LOBBY -->
+    <section class="screen" id="screen-lobby">
+      <div class="eyebrow">ขั้นตอนที่ 2</div>
+      <div class="title-lg">ห้องรอ</div>
+      <div class="room-code">
+        <span class="subtitle">รหัสห้องสำหรับเพื่อน</span><br>
+        <span class="code">WOLF88</span>
+      </div>
+      <div class="spacer-sm"></div>
+      <div class="player-list" id="lobbyPlayerList"></div>
+      <div class="grow"></div>
+      <button class="btn btn-primary" id="lobbyStartBtn" data-action="go-reveal" disabled>เริ่มเกม (โฮสต์)</button>
+    </section>
+
+    <!-- ROLE REVEAL -->
+    <section class="screen" id="screen-reveal">
+      <div class="eyebrow">ขั้นตอนที่ 3</div>
+      <div class="title-lg">แจกบทบาท</div>
+      <div class="reveal-stage" id="revealStage"></div>
+    </section>
+
+    <!-- NIGHT INTRO -->
+    <section class="screen" id="screen-night-intro">
+      <div class="center-stage" id="nightIntroStage"></div>
+      <button class="btn btn-primary" data-action="start-night">เริ่มการกระทำกลางคืน</button>
+    </section>
+
+    <!-- NIGHT ROLE ACTION (dynamic) -->
+    <section class="screen" id="screen-night-action">
+      <div class="eyebrow" id="nightActionEyebrow">กลางคืน</div>
+      <div id="nightActionBody"></div>
+    </section>
+
+    <!-- MORNING -->
+    <section class="screen" id="screen-morning">
+      <div class="center-stage" id="morningStage"></div>
+      <button class="btn btn-primary" data-action="morning-continue">ตรวจสอบสถานการณ์</button>
+    </section>
+
+    <!-- DISCUSSION -->
+    <section class="screen" id="screen-discussion">
+      <div class="eyebrow">ตอนเช้า</div>
+      <div class="title-lg">เวลาพูดคุย</div>
+      <p class="subtitle">ให้ผู้เล่นที่ยังมีชีวิตช่วยกันสืบหาว่าใครคือมนุษย์หมาป่า ก่อนเข้าสู่รอบโหวต</p>
+      <div class="center-stage" style="flex:0 0 auto; padding:20px 0;">
+        <div class="timer-ring-wrap">
+          <div>
+            <div class="timer-num" id="timerNum">30</div>
+            <div class="timer-label">วินาที</div>
+          </div>
+        </div>
+      </div>
+      <div class="chip-row" id="discussionAliveList"></div>
+      <div class="grow"></div>
+      <button class="btn btn-primary" data-action="go-voting">ไปโหวตเลย</button>
+    </section>
+
+    <!-- VOTING (dynamic) -->
+    <section class="screen" id="screen-voting">
+      <div class="eyebrow">โหวต</div>
+      <div id="votingBody"></div>
+    </section>
+
+    <!-- VOTE RESULT -->
+    <section class="screen" id="screen-vote-result">
+      <div class="eyebrow">ผลโหวต</div>
+      <div class="title-lg">ผลการโหวตวันนี้</div>
+      <div id="voteResultBody"></div>
+      <div class="grow"></div>
+      <button class="btn btn-primary" data-action="vote-result-continue">ตรวจสอบสถานการณ์</button>
+    </section>
+
+    <!-- GAME OVER -->
+    <section class="screen" id="screen-gameover">
+      <div id="gameoverBanner"></div>
+      <div class="subtitle" style="margin-top:14px;">บทบาททั้งหมด</div>
+      <div id="rosterList"></div>
+      <div class="spacer-md"></div>
+      <button class="btn btn-primary" data-action="play-again">เล่นอีกครั้ง</button>
+    </section>
+
+  </div>
+  <div class="home-indicator"><span></span></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var PLAYER_ORDER = ["Earth","Beam","Nan","Mark","Ploy","James","Mint","Golf"];
+  var ROLE_MAP = {
+    Beam:"werewolf", Nan:"werewolf",
+    Ploy:"seer",
+    Mint:"doctor",
+    Earth:"villager", Mark:"villager", James:"villager", Golf:"villager"
+  };
+  var AVATAR_COLORS = ["#e8c766","#8b5cf6","#e0524a","#4caf7d","#5aa9e6","#e69bd6","#f0a05a","#7fd4c1"];
+
+  var ROLES = {
+    werewolf: {th:"มนุษย์หมาป่า", icon:"🐺", team:"werewolf", teamTh:"ทีมหมาป่า",
+      desc:"ทุกคืน ตื่นขึ้นมาพร้อมเพื่อนหมาป่าเพื่อเลือกกำจัดผู้เล่นหนึ่งคน ภารกิจคือกำจัดชาวบ้านให้เหลือจำนวนเท่ากับฝั่งหมาป่า"},
+    seer: {th:"ผู้หยั่งรู้", icon:"🔮", team:"village", teamTh:"ทีมชาวบ้าน",
+      desc:"ทุกคืน สามารถตรวจสอบผู้เล่นหนึ่งคนเพื่อดูว่าเป็นมนุษย์หมาป่าหรือไม่"},
+    doctor: {th:"หมอ", icon:"💉", team:"village", teamTh:"ทีมชาวบ้าน",
+      desc:"ทุกคืน สามารถปกป้องผู้เล่นหนึ่งคน (รวมถึงตัวเอง) จากการถูกหมาป่าทำร้าย"},
+    villager: {th:"ชาวบ้าน", icon:"👤", team:"village", teamTh:"ทีมชาวบ้าน",
+      desc:"ไม่มีความสามารถพิเศษ ใช้การสังเกตและพูดคุยเพื่อช่วยหาตัวมนุษย์หมาป่า"}
+  };
+
+  var NIGHT_STEPS = ["werewolf","seer","doctor"];
+
+  var state = null;
+
+  function freshState(){
+    var players = PLAYER_ORDER.map(function(name, i){
+      return {
+        name: name,
+        role: ROLE_MAP[name],
+        alive: true,
+        color: AVATAR_COLORS[i % AVATAR_COLORS.length]
+      };
+    });
+    return {
+      players: players,
+      night: 1,
+      revealIndex: 0,
+      revealFlipped: false,
+      nightStep: 0,
+      wolfTargetName: null,
+      doctorProtectName: null,
+      seerTargetName: null,
+      seerRevealed: false,
+      lastDeathName: undefined,
+      voteOrder: [],
+      voteVoterIndex: 0,
+      votes: {},
+      eliminatedName: null,
+      eliminatedTie: false,
+      winner: null,
+      timerHandle: null
+    };
+  }
+
+  function byName(name){
+    for (var i=0;i<state.players.length;i++){
+      if (state.players[i].name === name) return state.players[i];
+    }
+    return null;
+  }
+  function alivePlayers(){ return state.players.filter(function(p){return p.alive;}); }
+  function aliveByRole(role){ return alivePlayers().filter(function(p){return p.role===role;}); }
+  function initials(name){ return name.charAt(0).toUpperCase(); }
+
+  function avatarHTML(p, size){
+    var style = "background:"+p.color+";" + (size ? "width:"+size+"px;height:"+size+"px;font-size:"+Math.round(size*0.36)+"px;" : "");
+    return '<div class="avatar" style="'+style+'">'+initials(p.name)+'</div>';
+  }
+
+  function showScreen(id){
+    var all = document.querySelectorAll('.screen');
+    for (var i=0;i<all.length;i++){ all[i].classList.remove('active'); }
+    var target = document.getElementById(id);
+    target.classList.add('active');
+    target.scrollTop = 0;
+  }
+
+  function escapeHTML(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  /* ---------- SETUP ---------- */
+  function renderSetupList(){
+    var html = state.players.map(function(p){
+      return '<div class="player-row">'+avatarHTML(p)+'<span class="p-name">'+escapeHTML(p.name)+'</span><span class="p-status pending"><span class="dot"></span>รอเข้าห้อง</span></div>';
+    }).join("");
+    document.getElementById('setupPlayerList').innerHTML = html;
+  }
+
+  /* ---------- LOBBY ---------- */
+  function renderLobbyList(){
+    var html = state.players.map(function(p, i){
+      return '<div class="player-row" style="animation-delay:'+(i*0.09)+'s">'+avatarHTML(p)+'<span class="p-name">'+escapeHTML(p.name)+'</span><span class="p-status"><span class="dot"></span>เข้าร่วมแล้ว</span></div>';
+    }).join("");
+    document.getElementById('lobbyPlayerList').innerHTML = html;
+    var btn = document.getElementById('lobbyStartBtn');
+    btn.disabled = true;
+    setTimeout(function(){ btn.disabled = false; }, state.players.length*90 + 250);
+  }
+
+  /* ---------- ROLE REVEAL ---------- */
+  function renderReveal(){
+    var stage = document.getElementById('revealStage');
+    var p = state.players[state.revealIndex];
+    var progress = '<div class="reveal-progress">ผู้เล่น '+(state.revealIndex+1)+' / '+state.players.length+'</div>';
+
+    if (!state.revealFlipped){
+      stage.innerHTML = progress +
+        '<div class="pass-card">'+
+          avatarHTML(p, 84).replace('avatar"','avatar" style="font-size:30px;background:'+p.color+';"')+
+          '<div class="pass-name">ส่งมือถือให้<br>'+escapeHTML(p.name)+'</div>'+
+          '<div class="pass-hint">เมื่อพร้อมแล้ว ให้ '+escapeHTML(p.name)+' แตะปุ่มด้านล่างเพื่อดูบทบาทของตัวเอง</div>'+
+        '</div>'+
+        '<div class="spacer-md"></div>'+
+        '<button class="btn btn-primary" data-action="reveal-tap">ฉันคือ '+escapeHTML(p.name)+' — แตะเพื่อดูบทบาท</button>';
+    } else {
+      var role = ROLES[p.role];
+      var teamClass = role.team === 'werewolf' ? 'team-werewolf' : 'team-village';
+      stage.innerHTML = progress +
+        '<div class="role-reveal-card card '+(role.team==='werewolf'?'':'glow-gold')+'">'+
+          '<div class="ric-icon">'+role.icon+'</div>'+
+          '<div class="ric-role">'+role.th+'</div>'+
+          '<div class="ric-team '+teamClass+'">'+role.teamTh+'</div>'+
+          '<div class="ric-desc">'+role.desc+'</div>'+
+        '</div>'+
+        '<div class="spacer-md"></div>'+
+        '<button class="btn btn-ghost" data-action="reveal-next">เข้าใจแล้ว ส่งต่อ →</button>';
+    }
+  }
+
+  function revealTap(){
+    state.revealFlipped = true;
+    renderReveal();
+  }
+  function revealNext(){
+    if (state.revealIndex < state.players.length - 1){
+      state.revealIndex++;
+      state.revealFlipped = false;
+      renderReveal();
+    } else {
+      startNightIntro();
+    }
+  }
+
+  /* ---------- NIGHT INTRO ---------- */
+  function startNightIntro(){
+    var stage = document.getElementById('nightIntroStage');
+    stage.innerHTML =
+      '<div class="big-emoji">🌙</div>'+
+      '<div class="stage-title">คืนที่ '+state.night+'</div>'+
+      '<div class="stage-sub">หมู่บ้านหลับใหลลง ทุกคนหลับตาลง<br>บทบาทต่าง ๆ กำลังจะตื่นขึ้นทีละบทบาท</div>';
+    showScreen('screen-night-intro');
+  }
+
+  /* ---------- NIGHT ACTIONS ---------- */
+  var pendingSelection = null;
+
+  function startNightActions(){
+    state.nightStep = 0;
+    state.wolfTargetName = null;
+    state.doctorProtectName = null;
+    state.seerTargetName = null;
+    state.seerRevealed = false;
+    renderNightStep();
+  }
+
+  function currentStepRole(){ return NIGHT_STEPS[state.nightStep]; }
+
+  function renderNightStep(){
+    if (state.nightStep >= NIGHT_STEPS.length){
+      resolveNight();
+      return;
+    }
+    var role = currentStepRole();
+    var actors = aliveByRole(role);
+    if (actors.length === 0){
+      state.nightStep++;
+      renderNightStep();
+      return;
+    }
+    pendingSelection = null;
+    var body = document.getElementById('nightActionBody');
+    var eyebrow = document.getElementById('nightActionEyebrow');
+    eyebrow.textContent = "คืนที่ " + state.night;
+
+    if (role === 'werewolf'){
+      var wolfNames = actors.map(function(a){return a.name;}).join(" และ ");
+      var options = alivePlayers().filter(function(p){ return p.role !== 'werewolf'; });
+      body.innerHTML =
+        '<div class="center-stage" style="flex:0 0 auto; padding:10px 0 4px;">'+
+          '<div class="big-emoji" style="font-size:48px;">🐺</div>'+
+          '<div class="stage-title" style="font-size:20px;">ส่งมือถือให้ '+escapeHTML(wolfNames)+'</div>'+
+          '<div class="stage-sub">เลือกผู้เล่นที่จะกำจัดในคืนนี้</div>'+
+        '</div>'+
+        buildSelectGrid(options, 'wolf') +
+        '<div class="spacer-md"></div>'+
+        '<button class="btn btn-danger confirm-btn" data-action="confirm-wolf" disabled>ยืนยันเป้าหมาย</button>';
+    } else if (role === 'seer'){
+      if (!state.seerRevealed){
+        var seerOptions = alivePlayers().filter(function(p){ return p.role !== 'seer'; });
+        body.innerHTML =
+          '<div class="center-stage" style="flex:0 0 auto; padding:10px 0 4px;">'+
+            '<div class="big-emoji" style="font-size:48px;">🔮</div>'+
+            '<div class="stage-title" style="font-size:20px;">ส่งมือถือให้ '+escapeHTML(actors[0].name)+'</div>'+
+            '<div class="stage-sub">เลือกผู้เล่นที่ต้องการตรวจสอบ</div>'+
+          '</div>'+
+          buildSelectGrid(seerOptions, 'seer') +
+          '<div class="spacer-md"></div>'+
+          '<button class="btn btn-primary confirm-btn" data-action="confirm-seer" disabled>ตรวจสอบ</button>';
+      } else {
+        var target = byName(state.seerTargetName);
+        var isWolf = target.role === 'werewolf';
+        body.innerHTML =
+          '<div class="center-stage" style="flex:0 0 auto; padding:10px 0 4px;">'+
+            '<div class="big-emoji" style="font-size:48px;">🔮</div>'+
+            '<div class="stage-title" style="font-size:19px;">ผลการตรวจสอบ</div>'+
+          '</div>'+
+          '<div class="result-banner '+(isWolf?'banner-warn':'banner-safe')+'">'+
+            escapeHTML(target.name) + (isWolf ? ' คือ <b>มนุษย์หมาป่า!</b> 🐺' : ' <b>ไม่ใช่</b>มนุษย์หมาป่า')+
+          '</div>'+
+          '<div class="spacer-md"></div>'+
+          '<button class="btn btn-ghost" data-action="seer-next">เข้าใจแล้ว ส่งต่อ →</button>';
+      }
+    } else if (role === 'doctor'){
+      var docOptions = alivePlayers();
+      body.innerHTML =
+        '<div class="center-stage" style="flex:0 0 auto; padding:10px 0 4px;">'+
+          '<div class="big-emoji" style="font-size:48px;">💉</div>'+
+          '<div class="stage-title" style="font-size:20px;">ส่งมือถือให้ '+escapeHTML(actors[0].name)+'</div>'+
+          '<div class="stage-sub">เลือกผู้เล่นที่ต้องการปกป้องในคืนนี้ (เลือกตัวเองได้)</div>'+
+        '</div>'+
+        buildSelectGrid(docOptions, 'doctor') +
+        '<div class="spacer-md"></div>'+
+        '<button class="btn btn-primary confirm-btn" data-action="confirm-doctor" disabled>ยืนยันการปกป้อง</button>';
+    }
+    showScreen('screen-night-action');
+  }
+
+  function buildSelectGrid(list, groupKey){
+    return '<div class="select-grid" data-group="'+groupKey+'">' +
+      list.map(function(p){
+        return '<div class="select-card" data-action="select-target" data-name="'+escapeHTML(p.name)+'">'+
+          avatarHTML(p, 44) +
+          '<span class="sc-name">'+escapeHTML(p.name)+'</span>'+
+        '</div>';
+      }).join("") +
+    '</div>';
+  }
+
+  function handleSelectTarget(name, el){
+    pendingSelection = name;
+    var grid = el.closest('.select-grid');
+    var cards = grid.querySelectorAll('.select-card');
+    for (var i=0;i<cards.length;i++){ cards[i].classList.remove('selected'); }
+    el.classList.add('selected');
+    var scopeEl = el.closest('.screen');
+    var btn = scopeEl ? scopeEl.querySelector('.confirm-btn') : null;
+    if (btn) btn.disabled = false;
+  }
+
+  function confirmWolf(){
+    if (!pendingSelection) return;
+    state.wolfTargetName = pendingSelection;
+    state.nightStep++;
+    renderNightStep();
+  }
+  function confirmSeer(){
+    if (!pendingSelection) return;
+    state.seerTargetName = pendingSelection;
+    state.seerRevealed = true;
+    renderNightStep();
+  }
+  function seerNext(){
+    state.nightStep++;
+    renderNightStep();
+  }
+  function confirmDoctor(){
+    if (!pendingSelection) return;
+    state.doctorProtectName = pendingSelection;
+    state.nightStep++;
+    renderNightStep();
+  }
+
+  function resolveNight(){
+    if (state.wolfTargetName && state.wolfTargetName === state.doctorProtectName){
+      state.lastDeathName = null;
+    } else if (state.wolfTargetName){
+      state.lastDeathName = state.wolfTargetName;
+      var victim = byName(state.wolfTargetName);
+      if (victim) victim.alive = false;
+    } else {
+      state.lastDeathName = null;
+    }
+    renderMorning();
+  }
+
+  /* ---------- MORNING ---------- */
+  function renderMorning(){
+    var stage = document.getElementById('morningStage');
+    if (state.lastDeathName){
+      var dead = byName(state.lastDeathName);
+      var role = ROLES[dead.role];
+      stage.innerHTML =
+        '<div class="big-emoji">☀️</div>'+
+        '<div class="stage-title">เช้าวันที่ '+state.night+'</div>'+
+        '<div class="stage-sub">คืนที่ผ่านมา มีเสียงกรีดร้องดังขึ้นกลางหมู่บ้าน...</div>'+
+        '<div class="result-banner banner-warn" style="margin-top:22px;">'+
+          avatarHTML(dead, 34)+
+          '<div style="margin-top:10px;"><b>'+escapeHTML(dead.name)+'</b> ถูกมนุษย์หมาป่าทำร้ายจนเสียชีวิต</div>'+
+          '<div style="margin-top:4px; font-size:12.5px; color:var(--text-dim);">บทบาทคือ '+role.icon+' '+role.th+'</div>'+
+        '</div>';
+    } else {
+      stage.innerHTML =
+        '<div class="big-emoji">☀️</div>'+
+        '<div class="stage-title">เช้าวันที่ '+state.night+'</div>'+
+        '<div class="stage-sub">แสงแดดสาดส่องหมู่บ้าน ทุกคนตื่นขึ้นอย่างปลอดภัย</div>'+
+        '<div class="result-banner banner-safe" style="margin-top:22px;">ไม่มีใครเสียชีวิตในคืนนี้ หมอช่วยชีวิตไว้ได้ทัน 💉</div>';
+    }
+    showScreen('screen-morning');
+  }
+
+  function morningContinue(){
+    if (checkWinner()){
+      renderGameOver();
+    } else {
+      startDiscussion();
+    }
+  }
+
+  /* ---------- DISCUSSION ---------- */
+  function startDiscussion(){
+    var list = alivePlayers().map(function(p){
+      return '<div class="p-chip">'+avatarHTML(p,24)+escapeHTML(p.name)+'</div>';
+    }).join("");
+    document.getElementById('discussionAliveList').innerHTML = list;
+
+    var seconds = 30;
+    var numEl = document.getElementById('timerNum');
+    numEl.textContent = seconds;
+    if (state.timerHandle) clearInterval(state.timerHandle);
+    state.timerHandle = setInterval(function(){
+      seconds--;
+      if (seconds <= 0){
+        clearInterval(state.timerHandle);
+        state.timerHandle = null;
+        numEl.textContent = 0;
+        startVoting();
+        return;
+      }
+      numEl.textContent = seconds;
+    }, 1000);
+
+    showScreen('screen-discussion');
+  }
+
+  function goVotingManual(){
+    if (state.timerHandle){ clearInterval(state.timerHandle); state.timerHandle = null; }
+    startVoting();
+  }
+
+  /* ---------- VOTING ---------- */
+  function startVoting(){
+    state.voteOrder = alivePlayers().map(function(p){ return p.name; });
+    state.voteVoterIndex = 0;
+    state.votes = {};
+    state.voteOrder.forEach(function(n){ state.votes[n] = 0; });
+    renderVotingStep();
+  }
+
+  function renderVotingStep(){
+    if (state.voteVoterIndex >= state.voteOrder.length){
+      resolveVote();
+      return;
+    }
+    pendingSelection = null;
+    var voterName = state.voteOrder[state.voteVoterIndex];
+    var voter = byName(voterName);
+    var options = alivePlayers().filter(function(p){ return p.name !== voterName; });
+    var body = document.getElementById('votingBody');
+    body.innerHTML =
+      '<div class="center-stage" style="flex:0 0 auto; padding:6px 0 4px;">'+
+        avatarHTML(voter, 64).replace('avatar"','avatar" style="font-size:24px;background:'+voter.color+';"')+
+        '<div class="stage-title" style="font-size:19px; margin-top:12px;">ส่งมือถือให้ '+escapeHTML(voter.name)+'</div>'+
+        '<div class="stage-sub">โหวตผู้เล่นที่คุณสงสัยว่าเป็นมนุษย์หมาป่า</div>'+
+        '<div class="reveal-progress" style="margin-top:6px;">โหวตแล้ว '+state.voteVoterIndex+' / '+state.voteOrder.length+'</div>'+
+      '</div>'+
+      buildSelectGrid(options, 'vote') +
+      '<div class="spacer-md"></div>'+
+      '<button class="btn btn-primary confirm-btn" data-action="confirm-vote" disabled>ยืนยันโหวต</button>';
+    showScreen('screen-voting');
+  }
+
+  function confirmVote(){
+    if (!pendingSelection) return;
+    state.votes[pendingSelection] = (state.votes[pendingSelection] || 0) + 1;
+    state.voteVoterIndex++;
+    renderVotingStep();
+  }
+
+  function resolveVote(){
+    var maxVotes = -1;
+    var leaders = [];
+    state.voteOrder.forEach(function(name){
+      var v = state.votes[name] || 0;
+      if (v > maxVotes){ maxVotes = v; leaders = [name]; }
+      else if (v === maxVotes){ leaders.push(name); }
+    });
+    if (maxVotes <= 0 || leaders.length > 1){
+      state.eliminatedName = null;
+      state.eliminatedTie = true;
+    } else {
+      state.eliminatedName = leaders[0];
+      state.eliminatedTie = false;
+      var p = byName(leaders[0]);
+      if (p) p.alive = false;
+    }
+    renderVoteResult();
+  }
+
+  function renderVoteResult(){
+    var sorted = state.voteOrder.slice().sort(function(a,b){
+      return (state.votes[b]||0) - (state.votes[a]||0);
+    });
+    var maxV = Math.max.apply(null, sorted.map(function(n){ return state.votes[n]||0; }).concat([1]));
+    var bars = sorted.map(function(name){
+      var v = state.votes[name] || 0;
+      var isElim = state.eliminatedName === name;
+      var pct = Math.round((v / maxV) * 100);
+      return '<div class="vote-bar-row">'+
+        '<div class="vbr-top"><span>'+escapeHTML(name)+(isElim?' 🗳️':'')+'</span><span>'+v+' โหวต</span></div>'+
+        '<div class="vote-bar-track"><div class="vote-bar-fill'+(isElim?' eliminated':'')+'" style="width:'+pct+'%;"></div></div>'+
+      '</div>';
+    }).join("");
+
+    var banner;
+    if (state.eliminatedTie){
+      banner = '<div class="result-banner banner-info">ผลโหวตเสมอกัน วันนี้ไม่มีใครถูกคัดออก</div>';
+    } else {
+      var elim = byName(state.eliminatedName);
+      var role = ROLES[elim.role];
+      banner = '<div class="result-banner banner-warn">'+
+          avatarHTML(elim, 34)+
+          '<div style="margin-top:10px;"><b>'+escapeHTML(elim.name)+'</b> ถูกโหวตออกจากหมู่บ้าน</div>'+
+          '<div style="margin-top:4px; font-size:12.5px; color:var(--text-dim);">บทบาทคือ '+role.icon+' '+role.th+'</div>'+
+        '</div>';
+    }
+
+    document.getElementById('voteResultBody').innerHTML = bars + banner;
+    showScreen('screen-vote-result');
+  }
+
+  function voteResultContinue(){
+    if (checkWinner()){
+      renderGameOver();
+    } else {
+      state.night++;
+      startNightIntro();
+    }
+  }
+
+  /* ---------- WIN CHECK ---------- */
+  function checkWinner(){
+    var wolves = alivePlayers().filter(function(p){ return p.role === 'werewolf'; }).length;
+    var villageSide = alivePlayers().filter(function(p){ return p.role !== 'werewolf'; }).length;
+    if (wolves === 0){ state.winner = 'village'; return true; }
+    if (wolves >= villageSide){ state.winner = 'werewolf'; return true; }
+    state.winner = null;
+    return false;
+  }
+
+  /* ---------- GAME OVER ---------- */
+  function renderGameOver(){
+    var isVillage = state.winner === 'village';
+    var bannerEl = document.getElementById('gameoverBanner');
+    bannerEl.innerHTML =
+      '<div class="win-banner '+(isVillage?'win-village':'win-werewolf')+'">'+
+        '<div class="wb-icon">'+(isVillage ? '🛡️' : '🐺')+'</div>'+
+        '<div class="wb-title">'+(isVillage ? 'ทีมชาวบ้านชนะ!' : 'ทีมมนุษย์หมาป่าชนะ!')+'</div>'+
+        '<div class="wb-sub">'+(isVillage
+          ? 'ชาวบ้านร่วมมือกันกำจัดมนุษย์หมาป่าจนหมดสิ้น หมู่บ้านปลอดภัยแล้ว'
+          : 'มนุษย์หมาป่าครองเสียงข้างมากในหมู่บ้าน ไม่มีใครหยุดพวกมันได้ทัน')+
+        '</div>'+
+      '</div>';
+
+    var rosterHTML = state.players.map(function(p){
+      var role = ROLES[p.role];
+      return '<div class="roster-row'+(p.alive?'':' dead')+'">'+
+        avatarHTML(p)+
+        '<div><div class="p-name" style="font-weight:500;">'+escapeHTML(p.name)+'</div>'+
+        '<div class="roster-role">'+role.icon+' '+role.th+'</div></div>'+
+        '<span class="roster-badge'+(p.alive?'':' dead')+'">'+(p.alive?'รอดชีวิต':'เสียชีวิต')+'</span>'+
+      '</div>';
+    }).join("");
+    document.getElementById('rosterList').innerHTML = rosterHTML;
+
+    showScreen('screen-gameover');
+  }
+
+  /* ---------- RESET ---------- */
+  function resetGame(){
+    if (state && state.timerHandle) clearInterval(state.timerHandle);
+    state = freshState();
+    renderSetupList();
+    showScreen('screen-home');
+  }
+
+  /* ---------- ACTION DISPATCH ---------- */
+  function handleAction(action, name, el){
+    switch(action){
+      case 'go-setup':
+        renderSetupList();
+        showScreen('screen-setup');
+        break;
+      case 'go-lobby':
+        renderLobbyList();
+        showScreen('screen-lobby');
+        break;
+      case 'go-reveal':
+        state.revealIndex = 0;
+        state.revealFlipped = false;
+        renderReveal();
+        showScreen('screen-reveal');
+        break;
+      case 'reveal-tap': revealTap(); break;
+      case 'reveal-next': revealNext(); break;
+      case 'start-night': startNightActions(); break;
+      case 'select-target': handleSelectTarget(name, el); break;
+      case 'confirm-wolf': confirmWolf(); break;
+      case 'confirm-seer': confirmSeer(); break;
+      case 'seer-next': seerNext(); break;
+      case 'confirm-doctor': confirmDoctor(); break;
+      case 'morning-continue': morningContinue(); break;
+      case 'go-voting': goVotingManual(); break;
+      case 'confirm-vote': confirmVote(); break;
+      case 'vote-result-continue': voteResultContinue(); break;
+      case 'play-again': resetGame(); break;
+    }
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-action]');
+    if (!t) return;
+    handleAction(t.getAttribute('data-action'), t.getAttribute('data-name'), t);
+  });
+
+  function tickClock(){
+    var d = new Date();
+    var h = String(d.getHours()).padStart(2,'0');
+    var m = String(d.getMinutes()).padStart(2,'0');
+    var el = document.getElementById('clockText');
+    if (el) el.textContent = h+':'+m;
+  }
+  tickClock();
+  setInterval(tickClock, 15000);
+
+  resetGame();
+})();
+</script>
+</body>
+</html>
